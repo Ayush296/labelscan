@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.ayush296.trubite",
+  "appName": "Trubite",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f3f4f1"
+  }
+}

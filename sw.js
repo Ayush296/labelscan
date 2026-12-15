@@ -1,6 +1,7 @@
 // Keeps the app shell available offline. Product lookups always go to the network.
-const CACHE = 'labelscan-v1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'score.js', 'vendor/zxing.min.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png'];
+const CACHE = 'trubite-v3';
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'vendor/zxing.min.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png',
+  'fonts/manrope-latin-400-normal.woff2', 'fonts/manrope-latin-600-normal.woff2', 'fonts/manrope-latin-700-normal.woff2', 'fonts/manrope-latin-800-normal.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

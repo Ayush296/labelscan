@@ -1,67 +1,82 @@
-# LabelScan
+# Trubite
 
-Scan the barcode on any packaged food with your phone's camera and see:
+Scan the barcode on any packaged food and see what's really in it:
 
-- Product name, brand, size and photo
 - **Health score out of 5**, with a breakdown of how it was worked out
-- Good and bad points at a glance (high sugar, high fibre, ultra-processed and so on)
+- What to watch out for (sugar, salt, saturated fat, calories) and the good points (fibre, protein), each with a gauge
 - Nutri-Score, NOVA processing group and Eco-Score
-- Nutrition facts per 100 g and per serving, with % daily value
-- Full ingredient list with allergens highlighted, plus "may contain" traces
-- Every additive, with a plain-English name and a concern level
-- Vegan, vegetarian and palm-oil badges
-- Recent scans saved on the phone
+- Full nutrition facts per 100 g and per serving, with % daily value
+- Ingredient list with allergens highlighted, plus "may contain" traces
+- Every additive, with a plain-English name and a risk level
+- Vegetarian, vegan and palm-oil badges
+- Recent scans saved on your phone
 
-Product data comes from [Open Food Facts](https://world.openfoodfacts.org), a free, open database of over 3 million products. No API key or account needed.
+Product data comes from [Open Food Facts](https://world.openfoodfacts.org), a free, open database of over 3 million products. No account or API key is needed.
 
-## Put it on your phone
+## Install the Android app
 
-The camera only works when the app is served over **https**. The easiest free options:
+1. On your Android phone, open **https://github.com/Ayush296/labelscan/releases/latest**
+2. Tap **Trubite.apk** to download it
+3. Open the downloaded file and tap **Install**. If Android asks, allow your browser to install apps ("Install unknown apps")
 
-**Netlify Drop (2 minutes, no account needed to try)**
-1. Go to https://app.netlify.com/drop
-2. Drag the whole `food-scanner` folder onto the page
-3. Open the link it gives you on your phone
+A new APK is built automatically every time code is pushed to `main`. Installing a newer one updates the app and keeps your scan history.
 
-**GitHub Pages**
-1. Create a new repository and upload the contents of this folder
-2. Settings → Pages → deploy from the `main` branch, root folder
-3. Open `https://<your-username>.github.io/<repo-name>/` on your phone
+The same app also runs in a browser at https://ayush296.github.io/labelscan/
 
-Then install it like an app:
-- **Android (Chrome):** menu ⋮ → *Add to Home screen* / *Install app*
-- **iPhone (Safari):** Share → *Add to Home Screen*
+## How it works
 
-## Try it on your computer
+| Part | What it uses |
+|---|---|
+| Android app | [Capacitor](https://capacitorjs.com) wraps the web app in a native Android app |
+| Scanning on Android | Google ML Kit through [@capacitor-mlkit/barcode-scanning](https://github.com/capawesome-team/capacitor-mlkit) |
+| Scanning in a browser | The browser's barcode detector, or [ZXing](https://github.com/zxing-js/library) where there is none |
+| Product data | Open Food Facts API |
 
-```bash
-cd food-scanner
-python3 -m http.server 8000
-```
-
-Open http://localhost:8000. Browsers allow the camera on `localhost`, so a webcam works for testing.
-
-## How the health score works (`score.js`)
+## How the health score works (`src/score.js`)
 
 | Part | Rule |
 |---|---|
-| Nutrition | Nutri-Score grade A=5, B=4, C=3, D=2, E=1. If the product has no official grade, it is estimated from the nutrition table (2017 Nutri-Score method). |
+| Nutrition | Nutri-Score grade A=5, B=4, C=3, D=2, E=1. Without an official grade it is estimated from the nutrition table. |
 | Processing | NOVA 3 (processed): −0.25. NOVA 4 (ultra-processed): −0.75. |
-| Additives | −0.5 for each high-concern additive (e.g. nitrites, titanium dioxide, aspartame, "Southampton" colours), −0.25 for each moderate one (e.g. phosphates, carrageenan, some emulsifiers and sweeteners). Capped at −1.5. |
+| Additives | −0.5 for each high-concern additive (e.g. nitrites, titanium dioxide, aspartame), −0.25 for each moderate one (e.g. phosphates, carrageenan). At most −1.5 in total. |
 
-The total is rounded to the nearest half point and kept between 0.5 and 5. If a product has no nutrition data, no score is given rather than a guess. Every rule and additive list is in `score.js`, so it is easy to change.
+The result is rounded to the nearest half point, between 0.5 and 5. Products without nutrition data get no score rather than a guess. The score is a general guide, not medical advice.
 
-The score is a general guide, not medical advice.
+## Working on the code
 
-## Files
+You need Node.js 24 or newer.
 
-| File | What it does |
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. To build the Android app on your own computer you also need Android Studio:
+
+```bash
+npm run android
+```
+
+```bash
+npx cap open android
+```
+
+| Path | What it is |
 |---|---|
-| `index.html` | Page layout |
-| `style.css` | Look and feel (light and dark mode) |
-| `app.js` | Camera, barcode reading, product lookup, results screen, history |
-| `score.js` | Health score rules |
-| `vendor/zxing.min.js` | Barcode reader for phones without a built-in one (iPhone, Firefox). Apache 2.0 licence. |
-| `sw.js`, `manifest.json`, `icons/` | Make it installable and let it open offline |
+| `src/main.js` | Screens, scanning, product lookup and history |
+| `src/score.js` | Health score rules (`npm test` checks them) |
+| `style.css`, `index.html` | Look and layout |
+| `app.js` | Built from `src/` by `npm run build`. Do not edit by hand |
+| `android/` | Native Android project |
+| `.github/workflows/android.yml` | Builds the APK and publishes it as a release |
 
-Android Chrome uses the phone's built-in barcode detector, which is fast. Other browsers use the bundled ZXing reader.
+### About the signing key
+
+`android/app/trubite.jks` signs the APK so that each new version installs over the last one. Its password is in `android/app/build.gradle`, so anyone with this repository can sign an APK as Trubite. That is fine for installing the app yourself. Before publishing on the Play Store, create a new private key and keep it out of the repository.

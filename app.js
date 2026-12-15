@@ -1,542 +1,69 @@
-{
-  const API = 'https://world.openfoodfacts.org/api/v2/product/';
-  const FIELDS = [
-    'code', 'product_name', 'product_name_en', 'generic_name', 'brands', 'quantity', 'serving_size',
-    'image_front_url', 'image_front_small_url', 'categories_tags', 'categories', 'labels', 'origins',
-    'countries', 'stores', 'ingredients_text', 'ingredients_text_en', 'allergens_tags', 'traces_tags',
-    'additives_tags', 'nutriments', 'nutriscore_grade', 'nutrition_grades', 'nova_group',
-    'ecoscore_grade', 'nutrient_levels', 'ingredients_analysis_tags',
-  ].join(',');
+(()=>{var mt=Object.create;var fe=Object.defineProperty;var gt=Object.getOwnPropertyDescriptor;var ft=Object.getOwnPropertyNames;var vt=Object.getPrototypeOf,bt=Object.prototype.hasOwnProperty;var Y=(e,t,a)=>()=>{if(a)throw a[0];try{return e&&(t=e(e=0)),t}catch(n){throw a=[n],n}};var yt=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(a){throw t=0,a}},ve=(e,t)=>{for(var a in t)fe(e,a,{get:t[a],enumerable:!0})},wt=(e,t,a,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let i of ft(t))!bt.call(e,i)&&i!==a&&fe(e,i,{get:()=>t[i],enumerable:!(n=gt(t,i))||n.enumerable});return e};var kt=(e,t,a)=>(a=e!=null?mt(vt(e)):{},wt(t||!e||!e.__esModule?fe(a,"default",{value:e,enumerable:!0}):a,e));var Z,te,Et,Lt,St,ae,D,_,Oe,Ue,be,Zt,At,$t,Mt,Ct,ye,Jt,ce,De,we,Te,B=Y(()=>{(function(e){e.Unimplemented="UNIMPLEMENTED",e.Unavailable="UNAVAILABLE"})(Z||(Z={}));te=class extends Error{constructor(t,a,n){super(t),this.message=t,this.code=a,this.data=n}},Et=e=>{var t,a;return e!=null&&e.androidBridge?"android":!((a=(t=e==null?void 0:e.webkit)===null||t===void 0?void 0:t.messageHandlers)===null||a===void 0)&&a.bridge?"ios":"web"},Lt=e=>{let t=e.CapacitorCustomPlatform||null,a=e.Capacitor||{},n=a.Plugins=a.Plugins||{},i=()=>t!==null?t.name:Et(e),r=()=>i()!=="web",s=d=>{let u=g.get(d);return!!(u!=null&&u.platforms.has(i())||o(d))},o=d=>{var u;return(u=a.PluginHeaders)===null||u===void 0?void 0:u.find(l=>l.name===d)},p=d=>e.console.error(d),g=new Map,b=(d,u={})=>{let l=g.get(d);if(l)return console.warn(`Capacitor plugin "${d}" already registered. Cannot register plugins twice.`),l.proxy;let c=i(),h=o(d),y,x=async()=>(!y&&c in u?y=typeof u[c]=="function"?y=await u[c]():y=u[c]:t!==null&&!y&&"web"in u&&(y=typeof u.web=="function"?y=await u.web():y=u.web),y),$=(f,v)=>{var L,k;if(h){let A=h==null?void 0:h.methods.find(S=>v===S.name);if(A)return A.rtype==="promise"?S=>a.nativePromise(d,v.toString(),S):(S,M)=>a.nativeCallback(d,v.toString(),S,M);if(f)return(L=f[v])===null||L===void 0?void 0:L.bind(f)}else{if(f)return(k=f[v])===null||k===void 0?void 0:k.bind(f);throw new te(`"${d}" plugin is not implemented on ${c}`,Z.Unimplemented)}},P=f=>{let v,L=(...k)=>{let A=x().then(S=>{let M=$(S,f);if(M){let j=M(...k);return v=j==null?void 0:j.remove,j}else throw new te(`"${d}.${f}()" is not implemented on ${c}`,Z.Unimplemented)});return f==="addListener"&&(A.remove=async()=>v()),A};return L.toString=()=>`${f.toString()}() { [capacitor code] }`,Object.defineProperty(L,"name",{value:f,writable:!1,configurable:!1}),L},I=P("addListener"),U=P("removeListener"),N=(f,v)=>{let L=I({eventName:f},v).then(S=>S),k=async()=>{let S=await L;await U({eventName:f,callbackId:S})},A=new Promise(S=>L.then(()=>S({remove:k})));return A.remove=async()=>{console.warn("Using addListener() without 'await' is deprecated."),await k()},A},E=new Proxy({},{get(f,v){switch(v){case"$$typeof":return;case"toJSON":return()=>({});case"addListener":return h?N:I;case"removeListener":return U;default:return P(v)}}});return n[d]=E,g.set(d,{name:d,proxy:E,platforms:new Set([...Object.keys(u),...h?[c]:[]])}),E};return a.convertFileSrc||(a.convertFileSrc=d=>d),a.getPlatform=i,a.handleError=p,a.isNativePlatform=r,a.isPluginAvailable=s,a.registerPlugin=b,a.Exception=te,a.DEBUG=!!a.DEBUG,a.isLoggingEnabled=!!a.isLoggingEnabled,a},St=e=>e.Capacitor=Lt(e),ae=St(typeof globalThis<"u"?globalThis:typeof self<"u"?self:typeof window<"u"?window:typeof global<"u"?global:{}),D=ae.registerPlugin,_=class{constructor(){this.listeners={},this.retainedEventArguments={},this.windowListeners={}}addListener(t,a){let n=!1;this.listeners[t]||(this.listeners[t]=[],n=!0),this.listeners[t].push(a);let r=this.windowListeners[t];r&&!r.registered&&this.addWindowListener(r),n&&this.sendRetainedArgumentsForEvent(t);let s=async()=>this.removeListener(t,a);return Promise.resolve({remove:s})}async removeAllListeners(){this.listeners={};for(let t in this.windowListeners)this.removeWindowListener(this.windowListeners[t]);this.windowListeners={}}notifyListeners(t,a,n){let i=this.listeners[t];if(!i){if(n){let r=this.retainedEventArguments[t];r||(r=[]),r.push(a),this.retainedEventArguments[t]=r}return}i.forEach(r=>r(a))}hasListeners(t){var a;return!!(!((a=this.listeners[t])===null||a===void 0)&&a.length)}registerWindowListener(t,a){this.windowListeners[a]={registered:!1,windowEventName:t,pluginEventName:a,handler:n=>{this.notifyListeners(a,n)}}}unimplemented(t="not implemented"){return new ae.Exception(t,Z.Unimplemented)}unavailable(t="not available"){return new ae.Exception(t,Z.Unavailable)}async removeListener(t,a){let n=this.listeners[t];if(!n)return;let i=n.indexOf(a);i!==-1&&this.listeners[t].splice(i,1),this.listeners[t].length||this.removeWindowListener(this.windowListeners[t])}addWindowListener(t){window.addEventListener(t.windowEventName,t.handler),t.registered=!0}removeWindowListener(t){t&&(window.removeEventListener(t.windowEventName,t.handler),t.registered=!1)}sendRetainedArgumentsForEvent(t){let a=this.retainedEventArguments[t];a&&(delete this.retainedEventArguments[t],a.forEach(n=>{this.notifyListeners(t,n)}))}},Oe=e=>encodeURIComponent(e).replace(/%(2[346B]|5E|60|7C)/g,decodeURIComponent).replace(/[()]/g,escape),Ue=e=>e.replace(/(%[\dA-F]{2})+/gi,decodeURIComponent),be=class extends _{async getCookies(){let t=document.cookie,a={};return t.split(";").forEach(n=>{if(n.length<=0)return;let[i,r]=n.replace(/=/,"CAP_COOKIE").split("CAP_COOKIE");i=Ue(i).trim(),r=Ue(r).trim(),a[i]=r}),a}async setCookie(t){try{let a=Oe(t.key),n=Oe(t.value),i=t.expires?`; expires=${t.expires.replace("expires=","")}`:"",r=(t.path||"/").replace("path=",""),s=t.url!=null&&t.url.length>0?`domain=${t.url}`:"";document.cookie=`${a}=${n||""}${i}; path=${r}; ${s};`}catch(a){return Promise.reject(a)}}async deleteCookie(t){try{document.cookie=`${t.key}=; Max-Age=0`}catch(a){return Promise.reject(a)}}async clearCookies(){try{let t=document.cookie.split(";")||[];for(let a of t)document.cookie=a.replace(/^ +/,"").replace(/=.*/,`=;expires=${new Date().toUTCString()};path=/`)}catch(t){return Promise.reject(t)}}async clearAllCookies(){try{await this.clearCookies()}catch(t){return Promise.reject(t)}}},Zt=D("CapacitorCookies",{web:()=>new be}),At=async e=>new Promise((t,a)=>{let n=new FileReader;n.onload=()=>{let i=n.result;t(i.indexOf(",")>=0?i.split(",")[1]:i)},n.onerror=i=>a(i),n.readAsDataURL(e)}),$t=(e={})=>{let t=Object.keys(e);return Object.keys(e).map(i=>i.toLocaleLowerCase()).reduce((i,r,s)=>(i[r]=e[t[s]],i),{})},Mt=(e,t=!0)=>e?Object.entries(e).reduce((n,i)=>{let[r,s]=i,o,p;return Array.isArray(s)?(p="",s.forEach(g=>{o=t?encodeURIComponent(g):g,p+=`${r}=${o}&`}),p.slice(0,-1)):(o=t?encodeURIComponent(s):s,p=`${r}=${o}`),`${n}&${p}`},"").substr(1):null,Ct=(e,t={})=>{let a=Object.assign({method:e.method||"GET",headers:e.headers},t),i=$t(e.headers)["content-type"]||"";if(typeof e.data=="string")a.body=e.data;else if(i.includes("application/x-www-form-urlencoded")){let r=new URLSearchParams;for(let[s,o]of Object.entries(e.data||{}))r.set(s,o);a.body=r.toString()}else if(i.includes("multipart/form-data")||e.data instanceof FormData){let r=new FormData;if(e.data instanceof FormData)e.data.forEach((o,p)=>{r.append(p,o)});else for(let o of Object.keys(e.data))r.append(o,e.data[o]);a.body=r;let s=new Headers(a.headers);s.delete("content-type"),a.headers=s}else(i.includes("application/json")||typeof e.data=="object")&&(a.body=JSON.stringify(e.data));return a},ye=class extends _{async request(t){let a=Ct(t,t.webFetchExtra),n=Mt(t.params,t.shouldEncodeUrlParams),i=n?`${t.url}?${n}`:t.url,r=await fetch(i,a),s=r.headers.get("content-type")||"",{responseType:o="text"}=r.ok?t:{};s.includes("application/json")&&(o="json");let p,g;switch(o){case"arraybuffer":case"blob":g=await r.blob(),p=await At(g);break;case"json":p=await r.json();break;default:p=await r.text()}let b={};return r.headers.forEach((d,u)=>{b[u]=d}),{data:p,headers:b,status:r.status,url:r.url}}async get(t){return this.request(Object.assign(Object.assign({},t),{method:"GET"}))}async post(t){return this.request(Object.assign(Object.assign({},t),{method:"POST"}))}async put(t){return this.request(Object.assign(Object.assign({},t),{method:"PUT"}))}async patch(t){return this.request(Object.assign(Object.assign({},t),{method:"PATCH"}))}async delete(t){return this.request(Object.assign(Object.assign({},t),{method:"DELETE"}))}},Jt=D("CapacitorHttp",{web:()=>new ye});(function(e){e.Dark="DARK",e.Light="LIGHT",e.Default="DEFAULT"})(ce||(ce={}));(function(e){e.StatusBar="StatusBar",e.NavigationBar="NavigationBar"})(De||(De={}));we=class extends _{async setStyle(){this.unavailable("not available for web")}async getStyle(){throw this.unavailable("not available for web")}async setAnimation(){this.unavailable("not available for web")}async show(){this.unavailable("not available for web")}async hide(){this.unavailable("not available for web")}},Te=D("SystemBars",{web:()=>new we})});var He={};ve(He,{AppWeb:()=>ke});var ke,Ie=Y(()=>{B();ke=class extends _{constructor(){super(),this.handleVisibilityChange=()=>{let t={isActive:document.hidden!==!0};this.notifyListeners("appStateChange",t),document.hidden?this.notifyListeners("pause",null):this.notifyListeners("resume",null)},document.addEventListener("visibilitychange",this.handleVisibilityChange,!1)}exitApp(){throw this.unimplemented("Not implemented on web.")}async getInfo(){throw this.unimplemented("Not implemented on web.")}async getLaunchUrl(){return{url:""}}async getState(){return{isActive:document.hidden!==!0}}async minimizeApp(){throw this.unimplemented("Not implemented on web.")}async toggleBackButtonHandler(){throw this.unimplemented("Not implemented on web.")}async toggleEdgeGestureHandler(){throw this.unimplemented("Not implemented on web.")}async getAppLanguage(){return{value:navigator.language.split("-")[0].toLowerCase()}}}});var R,J,Le=Y(()=>{(function(e){e.Heavy="HEAVY",e.Medium="MEDIUM",e.Light="LIGHT"})(R||(R={}));(function(e){e.Success="SUCCESS",e.Warning="WARNING",e.Error="ERROR"})(J||(J={}))});var je={};ve(je,{HapticsWeb:()=>Se});var Se,Be=Y(()=>{B();Le();Se=class extends _{constructor(){super(...arguments),this.selectionStarted=!1}async impact(t){let a=this.patternForImpact(t==null?void 0:t.style);this.vibrateWithPattern(a)}async notification(t){let a=this.patternForNotification(t==null?void 0:t.type);this.vibrateWithPattern(a)}async vibrate(t){let a=(t==null?void 0:t.duration)||300;this.vibrateWithPattern([a])}async selectionStart(){this.selectionStarted=!0}async selectionChanged(){this.selectionStarted&&this.vibrateWithPattern([70])}async selectionEnd(){this.selectionStarted=!1}patternForImpact(t=R.Heavy){return t===R.Medium?[43]:t===R.Light?[20]:[61]}patternForNotification(t=J.Success){return t===J.Warning?[30,40,30,50,60]:t===J.Error?[27,45,50]:[35,65,21]}vibrateWithPattern(t){if(navigator.vibrate)navigator.vibrate(t);else throw this.unavailable("Browser does not support the vibrate API")}}});var K,le,We,de,Ve,Fe,Ke,ze,qe,Ae=Y(()=>{(function(e){e.Aztec="AZTEC",e.Codabar="CODABAR",e.Code39="CODE_39",e.Code93="CODE_93",e.Code128="CODE_128",e.DataMatrix="DATA_MATRIX",e.Ean8="EAN_8",e.Ean13="EAN_13",e.Itf="ITF",e.Pdf417="PDF_417",e.QrCode="QR_CODE",e.UpcA="UPC_A",e.UpcE="UPC_E"})(K||(K={}));(function(e){e.CalendarEvent="CALENDAR_EVENT",e.ContactInfo="CONTACT_INFO",e.DriversLicense="DRIVERS_LICENSE",e.Email="EMAIL",e.Geo="GEO",e.Isbn="ISBN",e.Phone="PHONE",e.Product="PRODUCT",e.Sms="SMS",e.Text="TEXT",e.Url="URL",e.Wifi="WIFI",e.Unknown="UNKNOWN"})(le||(le={}));(function(e){e[e["640x480"]=0]="640x480",e[e["1280x720"]=1]="1280x720",e[e["1920x1080"]=2]="1920x1080",e[e["3840x2160"]=3]="3840x2160"})(We||(We={}));(function(e){e.Front="FRONT",e.Back="BACK"})(de||(de={}));(function(e){e[e.UNKNOWN=0]="UNKNOWN",e[e.PENDING=1]="PENDING",e[e.DOWNLOADING=2]="DOWNLOADING",e[e.CANCELED=3]="CANCELED",e[e.COMPLETED=4]="COMPLETED",e[e.FAILED=5]="FAILED",e[e.INSTALLING=6]="INSTALLING",e[e.DOWNLOAD_PAUSED=7]="DOWNLOAD_PAUSED"})(Ve||(Ve={}));(function(e){e[e.HOME=0]="HOME",e[e.UNKNOWN=1]="UNKNOWN",e[e.WORK=2]="WORK"})(Fe||(Fe={}));(function(e){e[e.HOME=0]="HOME",e[e.UNKNOWN=1]="UNKNOWN",e[e.WORK=2]="WORK"})(Ke||(Ke={}));(function(e){e[e.FAX=0]="FAX",e[e.HOME=1]="HOME",e[e.MOBILE=2]="MOBILE",e[e.UNKNOWN=3]="UNKNOWN",e[e.WORK=4]="WORK"})(ze||(ze={}));(function(e){e[e.OPEN=1]="OPEN",e[e.WEP=2]="WEP",e[e.WPA=3]="WPA"})(qe||(qe={}))});var Ge={};ve(Ge,{BarcodeScannerWeb:()=>ne});var ne,Xe=Y(()=>{B();Ae();ne=class e extends _{constructor(){super(...arguments),this._isSupported="BarcodeDetector"in window,this.errorVideoElementMissing="videoElement must be provided.",this.errorBlobMissing="blob must be provided.",this.eventBarcodesScanned="barcodesScanned"}async startScan(t){var a;if(!this._isSupported)throw this.unavailable(e.errorUnavailable);if(!(!((a=navigator.mediaDevices)===null||a===void 0)&&a.getUserMedia))throw this.unavailable(e.errorUnavailable);if(!(t!=null&&t.videoElement))throw new Error(this.errorVideoElementMissing);this.videoElement=t.videoElement,this.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:(t==null?void 0:t.lensFacing)===de.Front?"user":"environment"}},audio:!1}),t.videoElement.srcObject=this.stream,await t.videoElement.play();let n=new BarcodeDetector;this.intervalId=window.setInterval(async()=>{if(!t.videoElement)return;let i=await n.detect(t.videoElement);i.length!==0&&this.handleScannedBarcodes(i)},500)}async stopScan(){if(!this._isSupported)throw this.unavailable(e.errorUnavailable);this.intervalId&&(clearInterval(this.intervalId),this.intervalId=void 0),this.stream&&(this.stream.getTracks().forEach(t=>t.stop()),this.stream=void 0),this.videoElement&&(this.videoElement.srcObject=null,this.videoElement=void 0)}async readBarcodesFromImage(t){var a;if(!this._isSupported)throw this.unavailable(e.errorUnavailable);if(!t.blob)throw new Error(this.errorBlobMissing);let n=(a=t.formats)===null||a===void 0?void 0:a.map(o=>o.toLowerCase()),i=new BarcodeDetector(n!=null&&n.length?{formats:n}:void 0),r=await createImageBitmap(t.blob),s=await i.detect(r);return{barcodes:this.convertDetectedBarcodesToBarcodes(s)}}async scan(){throw this.unimplemented(e.errorUnimplemented)}async isAvailable(){return{isAvailable:this._isSupported}}async isSupported(){return{supported:this._isSupported}}async enableTorch(){throw this.unimplemented(e.errorUnimplemented)}async disableTorch(){throw this.unimplemented(e.errorUnimplemented)}async toggleTorch(){throw this.unimplemented(e.errorUnimplemented)}async isTorchEnabled(){throw this.unimplemented(e.errorUnimplemented)}async isTorchAvailable(){return{available:!1}}async setZoomRatio(t){throw this.unimplemented(e.errorUnimplemented)}async getZoomRatio(){throw this.unimplemented(e.errorUnimplemented)}async getMinZoomRatio(){throw this.unimplemented(e.errorUnimplemented)}async getMaxZoomRatio(){throw this.unimplemented(e.errorUnimplemented)}async openSettings(){throw this.unimplemented(e.errorUnimplemented)}async isGoogleBarcodeScannerModuleAvailable(){throw this.unimplemented(e.errorUnimplemented)}async installGoogleBarcodeScannerModule(){throw this.unimplemented(e.errorUnimplemented)}async checkPermissions(){try{return{camera:(await navigator.permissions.query({name:"camera"})).state}}catch{return{camera:"prompt"}}}async requestPermissions(){try{return(await navigator.mediaDevices.getUserMedia({video:!0})).getTracks().forEach(a=>a.stop()),{camera:"granted"}}catch{return{camera:"denied"}}}handleScannedBarcodes(t){let a={barcodes:this.convertDetectedBarcodesToBarcodes(t)};this.notifyListeners(this.eventBarcodesScanned,a)}convertDetectedBarcodesToBarcodes(t){return t.map(a=>({cornerPoints:[[a.cornerPoints[0].x,a.cornerPoints[0].y],[a.cornerPoints[1].x,a.cornerPoints[1].y],[a.cornerPoints[2].x,a.cornerPoints[2].y],[a.cornerPoints[3].x,a.cornerPoints[3].y]],displayValue:a.rawValue,rawValue:a.rawValue,format:a.format.toUpperCase(),valueType:le.Unknown}))}};ne.errorUnavailable="This method is not available on this device.";ne.errorUnimplemented="Not implemented on web."});var Ze=yt((Ye,ue)=>{(function(e){let t={a:5,b:4,c:3,d:2,e:1},a={1:0,2:0,3:-.25,4:-.75},n={e102:"Linked to hyperactivity in children (EU warning label)",e104:"Linked to hyperactivity in children (EU warning label)",e110:"Linked to hyperactivity in children (EU warning label)",e122:"Linked to hyperactivity in children (EU warning label)",e124:"Linked to hyperactivity in children (EU warning label)",e129:"Linked to hyperactivity in children (EU warning label)",e171:"Banned as a food additive in the EU since 2022",e249:"Nitrite: forms nitrosamines; linked to colorectal cancer in processed meat",e250:"Nitrite: forms nitrosamines; linked to colorectal cancer in processed meat",e251:"Nitrate: can convert to nitrites",e252:"Nitrate: can convert to nitrites",e320:"BHA: classed as possibly carcinogenic (IARC 2B)",e321:"BHT: possible endocrine disruptor",e951:"Aspartame: classed as possibly carcinogenic (IARC 2B, 2023)"},i={e150c:"Ammonia caramel: may contain 4-MEI",e150d:"Sulphite ammonia caramel: may contain 4-MEI",e211:"Sodium benzoate: can form benzene with vitamin C",e220:"Sulphites: can trigger asthma and sensitivity",e221:"Sulphites: can trigger asthma and sensitivity",e223:"Sulphites: can trigger asthma and sensitivity",e224:"Sulphites: can trigger asthma and sensitivity",e228:"Sulphites: can trigger asthma and sensitivity",e338:"Phosphates: high intake linked to heart and kidney strain",e339:"Phosphates: high intake linked to heart and kidney strain",e340:"Phosphates: high intake linked to heart and kidney strain",e341:"Phosphates: high intake linked to heart and kidney strain",e450:"Phosphates: high intake linked to heart and kidney strain",e451:"Phosphates: high intake linked to heart and kidney strain",e452:"Phosphates: high intake linked to heart and kidney strain",e407:"Carrageenan: may irritate the gut",e433:"Polysorbate 80 emulsifier: may disturb gut bacteria",e466:"Carboxymethylcellulose emulsifier: may disturb gut bacteria",e471:"Mono- and diglycerides: emulsifier under study for heart risk",e950:"Acesulfame K: artificial sweetener under review",e955:"Sucralose: artificial sweetener under review",e952:"Cyclamate: artificial sweetener, banned in the US",e954:"Saccharin: artificial sweetener"},r=(l,c)=>l==null?0:c.filter(h=>l>h).length,s=l=>l===""||l==null||isNaN(+l)?null:+l;function o(l){let c=l.categories_tags||[];return c.includes("en:beverages")&&!c.includes("en:dairies")&&!c.includes("en:plant-based-milks")}function p(l){let c=l.nutriments||{},h=s(c["energy-kj_100g"])??s(c.energy_100g),y=s(c["energy-kcal_100g"]);h==null&&y!=null&&(h=y*4.184);let x=s(c.sugars_100g),$=s(c["saturated-fat_100g"]),P=s(c.sodium_100g),I=s(c.salt_100g);if(P==null&&I!=null&&(P=I/2.5),h==null||x==null||$==null||P==null)return null;let U=s(c.fiber_100g),N=s(c.proteins_100g),E=s(c["fruits-vegetables-nuts-estimate-from-ingredients_100g"])??s(c["fruits-vegetables-nuts_100g"])??0,f=o(l),v=P*1e3,L=f?r(h,[0,30,60,90,120,150,180,210,240,270])+r(x,[0,1.5,3,4.5,6,7.5,9,10.5,12,13.5])+r($,[1,2,3,4,5,6,7,8,9,10])+r(v,[90,180,270,360,450,540,630,720,810,900]):r(h,[335,670,1005,1340,1675,2010,2345,2680,3015,3350])+r(x,[4.5,9,13.5,18,22.5,27,31,36,40,45])+r($,[1,2,3,4,5,6,7,8,9,10])+r(v,[90,180,270,360,450,540,630,720,810,900]),k=f?E>80?10:E>60?4:E>40?2:0:E>80?5:E>60?2:E>40?1:0,A=r(U,[.9,1.9,2.8,3.7,4.7]),S=r(N,[1.6,3.2,4.8,6.4,8]),M=L>=11&&k<5?L-k-A:L-k-A-S,j;return f?j=(l.categories_tags||[]).includes("en:waters")&&(x||0)===0&&h<5?"a":M<=1?"b":M<=5?"c":M<=9?"d":"e":j=M<=-1?"a":M<=2?"b":M<=10?"c":M<=18?"d":"e",{grade:j,score:M}}function g(l){return String(l).replace(/^en:/,"").toLowerCase()}function b(l){let c=g(l).replace(/[^a-z0-9]/g,""),h=c.replace(/^(e\d+)[a-z]*$/,"$1");return n[c]||n[h]?{level:"high",why:n[c]||n[h]}:i[c]||i[h]?{level:"moderate",why:i[c]||i[h]}:{level:"low",why:""}}function d(l){let c=[],h=String(l.nutriscore_grade||l.nutrition_grades||"").toLowerCase(),y="official";if(!t[h]){let k=p(l);h=k?k.grade:null,y=k?"estimated":null}let x=h?t[h]:null;c.push({key:"nutrition",label:"Nutrition",value:x,max:5,text:h?`Nutri-Score ${h.toUpperCase()}${y==="estimated"?" (estimated from the nutrition table)":""}`:"No nutrition table available"});let $=s(l.nova_group),P=$?a[$]??0:0,I={1:"Unprocessed or minimally processed",2:"Processed culinary ingredient",3:"Processed food",4:"Ultra-processed food"}[$]||"Processing level unknown";c.push({key:"processing",label:"Processing",adj:P,text:$?`NOVA ${$}: ${I}`:I});let U=l.additives_tags||[],N=0,E=0,f=0;for(let k of U){let A=b(k);A.level==="high"&&(N-=.5,E++),A.level==="moderate"&&(N-=.25,f++)}if(N=Math.max(N,-1.5),c.push({key:"additives",label:"Additives",adj:N,text:U.length?`${U.length} additive${U.length>1?"s":""}`+(E||f?`, ${E?E+" high concern":""}${E&&f?", ":""}${f?f+" moderate concern":""}`:", none of concern"):"No additives listed"}),x==null)return{score:null,parts:c,verdict:"Not enough data to score"};let v=x+P+N;v=Math.min(5,Math.max(.5,Math.round(v*2)/2));let L=v>=4.5?"Excellent choice":v>=3.5?"Good choice":v>=2.5?"Fine in moderation":v>=1.5?"Eat only occasionally":"Best avoided";return{score:v,parts:c,verdict:L}}let u={healthScore:d,estimateNutriScore:p,additiveConcern:b,additiveCode:g};typeof ue<"u"&&ue.exports?ue.exports=u:e.Score=u})(typeof self<"u"?self:Ye)});B();B();var Ee=D("App",{web:()=>Promise.resolve().then(()=>(Ie(),He)).then(e=>new e.AppWeb)});B();Le();var Re=D("Haptics",{web:()=>Promise.resolve().then(()=>(Be(),je)).then(e=>new e.HapticsWeb)});B();Ae();var W=D("BarcodeScanner",{web:()=>Promise.resolve().then(()=>(Xe(),Ge)).then(e=>new e.BarcodeScannerWeb)});var pe=kt(Ze());var Je={e100:"Curcumin (colour)",e101:"Riboflavin (colour)",e102:"Tartrazine (colour)",e104:"Quinoline yellow (colour)",e110:"Sunset yellow (colour)",e120:"Carmine (colour)",e122:"Azorubine (colour)",e124:"Ponceau 4R (colour)",e129:"Allura red (colour)",e133:"Brilliant blue (colour)",e140:"Chlorophyll (colour)",e141:"Copper chlorophyll (colour)",e150a:"Plain caramel (colour)",e150b:"Caustic sulphite caramel",e150c:"Ammonia caramel",e150d:"Sulphite ammonia caramel",e160a:"Carotenes (colour)",e160b:"Annatto (colour)",e160c:"Paprika extract (colour)",e162:"Beetroot red (colour)",e163:"Anthocyanins (colour)",e170:"Calcium carbonate",e171:"Titanium dioxide (colour)",e200:"Sorbic acid (preservative)",e202:"Potassium sorbate (preservative)",e210:"Benzoic acid (preservative)",e211:"Sodium benzoate (preservative)",e220:"Sulphur dioxide (preservative)",e223:"Sodium metabisulphite",e224:"Potassium metabisulphite",e250:"Sodium nitrite (preservative)",e252:"Potassium nitrate (preservative)",e260:"Acetic acid",e262:"Sodium acetates",e270:"Lactic acid",e281:"Sodium propionate",e282:"Calcium propionate",e290:"Carbon dioxide",e296:"Malic acid",e300:"Ascorbic acid (vitamin C)",e301:"Sodium ascorbate",e306:"Tocopherols (vitamin E)",e307:"Alpha-tocopherol",e310:"Propyl gallate",e316:"Sodium erythorbate",e319:"TBHQ (antioxidant)",e320:"BHA (antioxidant)",e321:"BHT (antioxidant)",e322:"Lecithins (emulsifier)",e322i:"Lecithin (emulsifier)",e325:"Sodium lactate",e330:"Citric acid",e331:"Sodium citrates",e332:"Potassium citrates",e333:"Calcium citrates",e334:"Tartaric acid",e338:"Phosphoric acid",e339:"Sodium phosphates",e340:"Potassium phosphates",e341:"Calcium phosphates",e350:"Sodium malates",e392:"Rosemary extract",e400:"Alginic acid",e401:"Sodium alginate",e406:"Agar",e407:"Carrageenan",e410:"Locust bean gum",e412:"Guar gum",e414:"Gum arabic",e415:"Xanthan gum",e420:"Sorbitol (sweetener)",e421:"Mannitol",e422:"Glycerol",e433:"Polysorbate 80",e440:"Pectins",e440a:"Pectin",e450:"Diphosphates",e451:"Triphosphates",e452:"Polyphosphates",e460:"Cellulose",e461:"Methyl cellulose",e464:"Hydroxypropyl methyl cellulose",e466:"Carboxymethyl cellulose",e471:"Mono- and diglycerides of fatty acids",e472e:"DATEM (emulsifier)",e475:"Polyglycerol esters",e476:"PGPR (emulsifier)",e481:"Sodium stearoyl lactylate",e491:"Sorbitan monostearate",e500:"Sodium carbonates",e500ii:"Sodium bicarbonate",e501:"Potassium carbonates",e503:"Ammonium carbonates",e504:"Magnesium carbonates",e508:"Potassium chloride",e509:"Calcium chloride",e516:"Calcium sulphate",e524:"Sodium hydroxide",e551:"Silicon dioxide (anti-caking)",e553b:"Talc",e570:"Fatty acids",e575:"Glucono-delta-lactone",e621:"Monosodium glutamate (MSG)",e627:"Disodium guanylate",e631:"Disodium inosinate",e635:"Disodium ribonucleotides",e901:"Beeswax",e903:"Carnauba wax",e904:"Shellac",e920:"L-cysteine",e941:"Nitrogen",e950:"Acesulfame K (sweetener)",e951:"Aspartame (sweetener)",e952:"Cyclamate (sweetener)",e954:"Saccharin (sweetener)",e955:"Sucralose (sweetener)",e960:"Steviol glycosides (sweetener)",e965:"Maltitol (sweetener)",e967:"Xylitol (sweetener)",e968:"Erythritol (sweetener)",e1400:"Dextrin",e1404:"Oxidised starch",e1412:"Distarch phosphate",e1414:"Acetylated distarch phosphate",e1420:"Acetylated starch",e1422:"Acetylated distarch adipate",e1442:"Hydroxypropyl distarch phosphate",e1450:"Starch sodium octenyl succinate",e1520:"Propylene glycol"};var xt={"scan-barcode":'<path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M8 7v10" /><path d="M12 7v10" /><path d="M17 7v10" />',"arrow-left":'<path d="m12 19-7-7 7-7" /><path d="M19 12H5" />',flashlight:'<path d="M12 13v1" /><path d="M17 2a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8A4 4 0 0 0 16 12v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V3a1 1 0 0 1 1-1z" /><path d="M6 6h12" />',"flashlight-off":'<path d="M11.652 6H18" /><path d="M12 13v1" /><path d="M16 16v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V6" /><path d="m2 2 20 20" /><path d="M7.649 2H17a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8a4 4 0 0 0-.55 1.007" />',image:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />',keyboard:'<path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" />',x:'<path d="M18 6 6 18" /><path d="m6 6 12 12" />',"chevron-right":'<path d="m9 18 6-6-6-6" />',search:'<path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" />',"circle-alert":'<circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" />',"circle-check":'<circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" />',leaf:'<path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" />',flame:'<path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />',wheat:'<path d="M2 22 16 8" /><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4" /><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0" />',droplet:'<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" />',candy:'<path d="M10 7v10.9" /><path d="M14 6.1V17" /><path d="M16 7V3a1 1 0 0 1 1.707-.707 2.5 2.5 0 0 0 2.152.717 1 1 0 0 1 1.131 1.131 2.5 2.5 0 0 0 .717 2.152A1 1 0 0 1 21 8h-4" /><path d="M16.536 7.465a5 5 0 0 0-7.072 0l-2 2a5 5 0 0 0 0 7.07 5 5 0 0 0 7.072 0l2-2a5 5 0 0 0 0-7.07" /><path d="M8 17v4a1 1 0 0 1-1.707.707 2.5 2.5 0 0 0-2.152-.717 1 1 0 0 1-1.131-1.131 2.5 2.5 0 0 0-.717-2.152A1 1 0 0 1 3 16h4" />',beef:'<path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3" /><path d="m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5" /><circle cx="12.5" cy="8.5" r="2.5" />',factory:'<path d="M12 16h.01" /><path d="M16 16h.01" /><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /><path d="M8 16h.01" />',"flask-conical":'<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" />',info:'<circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />',"trash-2":'<path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />',history:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" />',package:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" />'},C=(e,t="")=>`<svg class="ic ${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${xt[e]||""}</svg>`;var X=ae.isNativePlatform(),Pt="https://world.openfoodfacts.org/api/v2/product/",_t=["code","product_name","product_name_en","generic_name","brands","quantity","serving_size","image_front_url","image_front_small_url","categories_tags","categories","labels","origins","countries","stores","ingredients_text","ingredients_text_en","allergens_tags","traces_tags","additives_tags","nutriments","nutriscore_grade","nutrition_grades","nova_group","ecoscore_grade","nutrient_levels","ingredients_analysis_tags"].join(","),m=e=>document.querySelector(e),w=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),Qe=e=>String(e).replace(/^[a-z]{2}:/,"").replace(/-/g," "),et=e=>e.charAt(0).toUpperCase()+e.slice(1),nt=()=>{var e;return X?Re.impact({style:R.Medium}).catch(()=>{}):(e=navigator.vibrate)==null?void 0:e.call(navigator,50)};function q(e){if(!/^\d{8}$|^\d{12,14}$/.test(e))return!1;let t=e.split("").map(Number),a=t.pop();return(10-t.reverse().reduce((i,r,s)=>i+r*(s%2===0?3:1),0)%10)%10===a}function Nt(e){let[t,a,n,i,r,s,o,p]=e.split(""),g=o<="2"?a+n+o+"0000"+i+r+s:o==="3"?a+n+i+"00000"+r+s:o==="4"?a+n+i+r+"00000"+s:a+n+i+r+s+"0000"+o;return t+g+p}function F(e){if(e=String(e).replace(/\D/g,""),e.length===8&&!q(e)&&/^[01]/.test(e)){let t=Nt(e);if(q(t))return t}return e}var Pe=m("#scanner"),T=m("#video"),O=!1,z=null,H=null,ie=null;async function it(){if(!("BarcodeDetector"in window))return null;try{let e=await window.BarcodeDetector.getSupportedFormats(),t=["ean_13","ean_8","upc_a","upc_e"].filter(a=>e.includes(a));return t.length?new window.BarcodeDetector({formats:t}):null}catch{return null}}var he=null,Q=document.createElement("canvas"),Ot=Q.getContext("2d",{willReadFrequently:!0});function rt(e,t,a){let n=window.ZXing;if(!n)return null;if(!he){let r=n.BarcodeFormat,s=new Map;s.set(n.DecodeHintType.POSSIBLE_FORMATS,[r.EAN_13,r.EAN_8,r.UPC_A,r.UPC_E]),s.set(n.DecodeHintType.TRY_HARDER,!0),he=new n.MultiFormatReader,he.setHints(s)}let i=Math.min(1,1280/Math.max(t,a));Q.width=Math.round(t*i),Q.height=Math.round(a*i),Ot.drawImage(e,0,0,Q.width,Q.height);try{let r=new n.HTMLCanvasElementLuminanceSource(Q);return he.decodeWithState(new n.BinaryBitmap(new n.HybridBinarizer(r))).getText()}catch{return null}}async function st(){var t,a;if(O)return;if(m("#scan-hint").textContent="Line up the barcode inside the frame",X)return Ut();if(!((t=navigator.mediaDevices)!=null&&t.getUserMedia)){G("The camera needs a secure (https) page. Type the number or use a photo instead.");return}try{z=await navigator.mediaDevices.getUserMedia({audio:!1,video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}}})}catch(n){G(n.name==="NotAllowedError"?"Camera access was refused. Allow it in your browser settings.":"Could not open the camera.");return}Pe.hidden=!1,T.srcObject=z,await T.play().catch(()=>{}),O=!0;let e=z.getVideoTracks()[0];ct(!!((a=e==null?void 0:e.getCapabilities)!=null&&a.call(e).torch),async n=>e.applyConstraints({advanced:[{torch:n}]})),H=H||await it(),ot()}async function ot(){if(O){if(T.readyState>=2&&T.videoWidth){let e=null;if(H)try{e=(await H.detect(T)).map(t=>F(t.rawValue)).find(q)||null}catch{}else{let t=rt(T,T.videoWidth,T.videoHeight);t&&q(F(t))&&(e=F(t))}if(e&&O)return lt(e)}setTimeout(ot,H?120:180)}}async function Ut(){try{let e=await W.checkPermissions();if(e.camera!=="granted"&&e.camera!=="limited"&&(e=await W.requestPermissions()),e.camera!=="granted"&&e.camera!=="limited"){G("Trubite needs the camera to scan. You can allow it in Settings \u2192 Apps \u2192 Trubite \u2192 Permissions.");return}document.documentElement.classList.add("cam-native"),Pe.hidden=!1,O=!0,ie=await W.addListener("barcodesScanned",a=>{let n=(a.barcodes||[]).map(i=>F(i.rawValue)).find(q);n&&O&&lt(n)}),await W.startScan({formats:[K.Ean13,K.Ean8,K.UpcA,K.UpcE]});let{available:t}=await W.isTorchAvailable().catch(()=>({available:!1}));ct(t,()=>W.toggleTorch())}catch{await ee(),G("Could not start the camera. Try typing the number instead.")}}function ct(e,t){let a=m("#torch");a.hidden=!e,a.classList.remove("on"),a.innerHTML=C("flashlight"),a.onclick=async()=>{let n=!a.classList.contains("on");try{await t(n),a.classList.toggle("on",n),a.innerHTML=C(n?"flashlight-off":"flashlight")}catch{}}}async function ee(){if(O=!1,Pe.hidden=!0,X){try{await(ie==null?void 0:ie.remove())}catch{}ie=null;try{await W.stopScan()}catch{}document.documentElement.classList.remove("cam-native")}else z==null||z.getTracks().forEach(e=>e.stop()),z=null,T.srcObject=null}async function lt(e){O&&(nt(),await ee(),ge(e))}m("#photo").addEventListener("change",async e=>{let t=e.target.files[0];if(e.target.value="",!t)return;let a=null;try{let n=await createImageBitmap(t);if(H=H||await it(),H&&(a=(await H.detect(n).catch(()=>[])).map(i=>F(i.rawValue)).find(q)||null),!a){let i=rt(n,n.width,n.height);i&&q(F(i))&&(a=F(i))}}catch{}a?(nt(),ge(a)):G("No barcode found in that photo. Try a closer, sharper photo of the barcode.")});var me=m("#sheet");function dt(){me.hidden=!1,setTimeout(()=>m("#code").focus(),150)}function _e(){me.hidden=!0,m("#code").blur()}me.addEventListener("click",e=>{e.target.dataset.close!=null&&_e()});m("#manual").addEventListener("submit",e=>{e.preventDefault();let t=F(m("#code").value);if(t.length<8)return G("Barcodes are 8 to 14 digits long.");_e(),ge(t)});var tt=new Map,$e=!1;async function ge(e){if(!$e){$e=!0,m("#loading").hidden=!1;try{let t=tt.get(e);if(!t){let i=await fetch(`${Pt}${encodeURIComponent(e)}.json?fields=${_t}`);if(i.status===404)t={status:0};else if(i.ok)t=await i.json();else throw new Error("HTTP "+i.status);t.status===1&&tt.set(e,t)}if(t.status!==1||!t.product)return qt(e);let a=t.product;a.code=a.code||e;let n=pe.default.healthScore(a);Gt({code:e,name:ut(a),brand:a.brands||"",score:n.score,img:a.image_front_small_url||""}),zt(a,n)}catch{G(navigator.onLine===!1?"You\u2019re offline. Connect to the internet to look up products.":"Couldn\u2019t reach the food database. Please try again.")}finally{$e=!1,m("#loading").hidden=!0}}}var ut=e=>e.product_name||e.product_name_en||e.generic_name||"Unnamed product",Dt=m("#home"),V=m("#product");function oe(e){Dt.hidden=e!=="home",V.hidden=e!=="product",window.scrollTo(0,0),e==="home"&&Ne(),X||e==="product"&&location.hash!=="#product"&&history.pushState(null,"","#product")}function Ce(){!X&&location.hash==="#product"?history.back():oe("home")}window.addEventListener("popstate",()=>{location.hash!=="#product"&&oe("home")});var ht=e=>e==null?"var(--muted)":e>=4.5?"var(--s5)":e>=3.5?"var(--s4)":e>=2.5?"var(--s3)":e>=1.5?"var(--s2)":"var(--s1)";function Tt(e,t){let g=l=>[66+54*Math.cos(l*Math.PI/180),66+54*Math.sin(l*Math.PI/180)],b=(l,c)=>{let[h,y]=g(l),[x,$]=g(c);return`M${h.toFixed(2)} ${y.toFixed(2)}A54 54 0 ${c-l>180?1:0} 1 ${x.toFixed(2)} ${$.toFixed(2)}`},u="";for(let l=0;l<5;l++){let c=135+l*54+3.5,h=135+(l+1)*54-7/2;u+=`<path d="${b(c,h)}" stroke="var(--card2)" />`;let y=e==null?0:Math.max(0,Math.min(1,e-l));y>0&&(u+=`<path d="${b(c,c+(h-c)*y)}" stroke="${t}" />`)}return`<div class="gauge"><svg viewBox="0 0 132 132" fill="none" stroke-width="12" stroke-linecap="round">${u}</svg>
+    <div class="num"><b>${e??"?"}</b><span>out of 5</span></div></div>`}var Ht=[{key:"energy-kcal",label:"Calories",unit:"kcal",ic:"flame",bad:!0,food:[160,360],drink:[20,50],words:["Low calorie","Moderate calories","High calorie"]},{key:"sugars",label:"Sugar",unit:"g",ic:"candy",bad:!0,food:[5,22.5],drink:[2.5,11.25],words:["Low sugar","Some sugar","Too sweet"]},{key:"saturated-fat",label:"Saturated fat",unit:"g",ic:"droplet",bad:!0,food:[1.5,5],drink:[.75,2.5],words:["Low saturated fat","Some saturated fat","High saturated fat"]},{key:"fat",label:"Fat",unit:"g",ic:"droplet",bad:!0,food:[3,17.5],drink:[1.5,8.75],words:["Low fat","Moderate fat","High fat"]},{key:"salt",label:"Salt",unit:"g",ic:"circle-alert",bad:!0,food:[.3,1.5],drink:[.3,.75],words:["Low salt","Some salt","Too salty"]},{key:"fiber",label:"Fibre",unit:"g",ic:"wheat",bad:!1,food:[3,6],drink:[3,6],words:["Little fibre","Some fibre","High in fibre"]},{key:"proteins",label:"Protein",unit:"g",ic:"beef",bad:!1,food:[8,12],drink:[3,6],words:["Little protein","Some protein","High in protein"]}];function It(e){let t=e.categories_tags||[];return t.includes("en:beverages")&&!t.includes("en:dairies")}var re=e=>e==null||e===""||isNaN(+e)?null:+e;function xe(e,t){if(e==null)return"\u2013";let a=+e;return t==="mg"&&(a*=1e3),(a>=100?Math.round(a):a>=10?Math.round(a*10)/10:Math.round(a*100)/100)+(t==="kcal"?" kcal":" "+t)}function jt(e){let t=e.nutriments||{},a=It(e),n=[],i=[];for(let r of Ht){let s=re(t[r.key+"_100g"]);if(r.key==="energy-kcal"&&s==null&&re(t["energy-kj_100g"])!=null&&(s=t["energy-kj_100g"]/4.184),s==null)continue;let[o,p]=a?r.drink:r.food,g=s<=o?0:s<=p?1:2;if(!r.bad&&g===0)continue;let b=r.bad?["good","warn","bad"][g]:["warn","good","good"][g],d=p*1.6,u=Math.min(100,s/d*100),l=r.bad?[["m-good",o],["m-warn",p-o],["m-bad",d-p]]:[["m-warn",o],["m-good",p-o],["m-good",d-p]],c=`<li style="--c:var(--${b})">
+        <span class="ico">${C(r.ic)}</span>
+        <span><b>${r.label}</b><small>${r.words[g]}</small></span>
+        <span class="val">${xe(s,r.unit)}<i></i></span>
+        <span class="meter">${l.map(([h,y])=>`<span class="${h}" style="flex:${y}"></span>`).join("")}<em style="left:${u}%"></em></span>
+      </li>`;(b==="good"?i:n).push([g,c])}return n.sort((r,s)=>s[0]-r[0]),{bad:n.map(r=>r[1]).join(""),good:i.map(r=>r[1]).join("")}}function Bt(e){let t={nutrition:"leaf",processing:"factory",additives:"flask-conical"};return e.parts.map(a=>{let n,i;return a.key==="nutrition"?(n=a.value==null?"\u2013":`${a.value} / 5`,i=a.value==null?"":a.value>=4?"good":a.value>=3?"warn":"bad"):(n=a.adj===0?"0":String(a.adj).replace(/^-0\./,"\u22120.").replace(/^-/,"\u2212"),i=a.adj===0?"good":a.adj>-.5?"warn":"bad"),`<li><span class="ico">${C(t[a.key])}</span><span><b>${a.label}</b><small>${w(a.text)}</small></span><span class="val adj ${i}">${n}</span></li>`}).join("")}function Me(e,t,a){let n=String(t??"").toLowerCase();return`<div class="strip ${e.includes(n)?"":"unknown"}">${e.map((r,s)=>`<span class="${r===n?"on":""}" style="background:${a[s]}">${r.toUpperCase()}</span>`).join("")}</div>`}function Rt(e){let t=e.ingredients_analysis_tags||[],a=[],n=(i,r,s,o)=>{t.includes(i)?a.push(["good",o]):t.includes(r)?a.push(["bad","Not "+o.toLowerCase()]):t.includes(s)&&a.push(["warn","Maybe "+o.toLowerCase()])};return n("en:vegetarian","en:non-vegetarian","en:maybe-vegetarian","Vegetarian"),n("en:vegan","en:non-vegan","en:maybe-vegan","Vegan"),t.includes("en:palm-oil")?a.push(["bad","Palm oil"]):t.includes("en:palm-oil-free")&&a.push(["good","No palm oil"]),a.map(([i,r])=>`<span class="chip ${i}">${w(r)}</span>`).join("")}function Wt(e){let t=e.nutriments||{},a=[["Energy","energy-kcal","kcal","big",2e3],["Fat","fat","g","",70],["Saturated fat","saturated-fat","g","sub",20],["Trans fat","trans-fat","g","sub"],["Carbohydrate","carbohydrates","g","",260],["Sugars","sugars","g","sub",90],["Added sugars","added-sugars","g","sub",50],["Fibre","fiber","g","",30],["Protein","proteins","g","",50],["Salt","salt","g","",6],["Sodium","sodium","mg","sub",2.4],["Cholesterol","cholesterol","mg","",.3],["Calcium","calcium","mg",""],["Iron","iron","mg",""],["Potassium","potassium","mg",""],["Caffeine","caffeine","mg",""]],n=a.some(([,r])=>t[r+"_serving"]!=null),i=a.map(([r,s,o,p,g])=>{let b=re(t[s+"_100g"]),d=re(t[s+"_serving"]);if(s==="energy-kcal"&&b==null&&re(t["energy-kj_100g"])!=null&&(b=t["energy-kj_100g"]/4.184),b==null&&d==null)return"";let u=g&&d!=null?Math.round(d/g*100)+"%":"";return`<tr class="${p}"><th scope="row">${r}</th><td>${xe(b,o)}</td>${n?`<td>${d==null?"\u2013":xe(d,o)}</td><td>${u}</td>`:""}</tr>`}).join("");return i?`<table class="nt"><thead><tr><th></th><th>100 g</th>${n?"<th>Serving</th><th>%DV</th>":""}</tr></thead><tbody>${i}</tbody></table>
+    ${e.serving_size?`<p class="note">One serving is ${w(e.serving_size)}.${n?" %DV is the share of an adult\u2019s daily value (2,000 kcal diet).":""}</p>`:""}`:'<p class="muted">No nutrition information on file for this product.</p>'}function Vt(e){let t=e.ingredients_text_en||e.ingredients_text||"",a=(e.allergens_tags||[]).map(Qe),n=(e.traces_tags||[]).map(Qe);return`<section class="card"><h2>Ingredients</h2>
+      ${t?`<p class="ing">${w(t).replace(/_([^_]+)_/g,"<b>$1</b>")}</p>`:'<p class="muted">No ingredient list on file for this product.</p>'}
+    </section>
+    <section class="card"><h2>Allergens</h2>
+      <h3>Contains</h3>
+      <div class="chips">${a.length?a.map(i=>`<span class="chip bad">${w(et(i))}</span>`).join(""):'<span class="muted">None declared</span>'}</div>
+      ${n.length?`<h3>May contain traces of</h3><div class="chips">${n.map(i=>`<span class="chip warn">${w(et(i))}</span>`).join("")}</div>`:""}
+    </section>
+    <section class="card"><h2>Additives</h2>${Ft(e)}</section>`}function Ft(e){let t=e.additives_tags||[];return t.length?`<ul class="adds">${t.map(a=>{let n=pe.default.additiveCode(a),i=pe.default.additiveConcern(a),r=Je[n.replace(/[^a-z0-9]/g,"")]||"Food additive",[s,o]=i.level==="high"?["bad","High risk"]:i.level==="moderate"?["warn","Moderate"]:["good","Low risk"];return`<li><span class="code">${w(n.replace(/^e/,"E"))}</span><span>${w(r)}${i.why?`<small>${w(i.why)}</small>`:""}</span><span class="chip ${s}">${o}</span></li>`}).join("")}</ul>`:'<p class="muted">No additives listed.</p>'}function Kt(e){return`<section class="card"><h2>Details</h2><dl class="more">${[["Category",(e.categories||"").split(",").map(n=>n.trim()).filter(Boolean).slice(-3).join(", ")],["Labels",e.labels],["Origin of ingredients",e.origins],["Sold in",e.countries],["Stores",e.stores],["Barcode",e.code]].filter(([,n])=>n).map(([n,i])=>`<div><dt>${n}</dt><dd>${w(i)}</dd></div>`).join("")}</dl></section>`}function zt(e,t){let a=ut(e),n=[e.brands,e.quantity].filter(Boolean).join(" \xB7 "),i=ht(t.score),r=jt(e),s=t.score==null?"There isn\u2019t enough nutrition data for this product to score it.":"Based on nutrition, how processed it is and its additives.",o=["#038141","#85bb2f","#fecb02","#ee8100","#e63e11"],p=`
+    ${r.bad?`<section class="card"><h2>Watch out for</h2><ul class="rows">${r.bad}</ul></section>`:""}
+    ${r.good?`<section class="card"><h2>Good points</h2><ul class="rows">${r.good}</ul></section>`:""}
+    <section class="card"><h2>Why this score</h2><ul class="rows">${Bt(t)}</ul>
+      <p class="how">Starts from the Nutri-Score grade (A = 5 \u2026 E = 1), then loses up to 0.75 for ultra-processing and up to 1.5 for additives of concern.</p></section>
+    <section class="card ratings">
+      <div class="rating"><b>Nutri-Score</b>${Me(["a","b","c","d","e"],e.nutriscore_grade,o)}</div>
+      <div class="rating"><b>Processing (NOVA group)</b>${Me(["1","2","3","4"],e.nova_group,["#038141","#fecb02","#ee8100","#e63e11"])}</div>
+      <div class="rating"><b>Eco-Score</b>${Me(["a","b","c","d","e"],e.ecoscore_grade,o)}</div>
+    </section>
+    ${Kt(e)}`;V.innerHTML=`
+    <div class="p-top" id="p-top">
+      <button class="round" id="back" type="button" aria-label="Back">${C("arrow-left")}</button>
+      <b>${w(a)}</b>
+    </div>
+    <section class="p-head">
+      <div class="p-img">${e.image_front_url?`<img src="${w(e.image_front_url)}" alt="">`:C("package")}</div>
+      <div>
+        <h1>${w(a)}</h1>
+        ${n?`<p class="muted">${w(n)}</p>`:""}
+        <div class="chips">${Rt(e)}</div>
+      </div>
+    </section>
+    <section class="score-card" style="--c:${i}">
+      ${Tt(t.score,i)}
+      <div><p class="verdict">${w(t.verdict)}</p><p class="muted">${s}</p></div>
+    </section>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="ov">Overview</button>
+      <button role="tab" aria-selected="false" data-tab="nu">Nutrition</button>
+      <button role="tab" aria-selected="false" data-tab="in">Ingredients</button>
+    </div>
+    <div class="panel" data-panel="ov">${p}</div>
+    <div class="panel" data-panel="nu" hidden><section class="card"><h2>Nutrition facts</h2>${Wt(e)}</section></div>
+    <div class="panel" data-panel="in" hidden>${Vt(e)}</div>
+    <p class="source">Data from <a href="https://world.openfoodfacts.org/product/${encodeURIComponent(e.code)}" target="_blank" rel="noopener">Open Food Facts</a>, a free database built by volunteers. Always check the pack, especially for allergies. The score is a general guide, not medical advice.</p>`,m("#back").onclick=Ce,V.querySelector(".tabs").onclick=g=>{let b=g.target.closest("[data-tab]");if(!b)return;V.querySelectorAll("[data-tab]").forEach(u=>u.setAttribute("aria-selected",String(u===b))),V.querySelectorAll("[data-panel]").forEach(u=>u.hidden=u.dataset.panel!==b.dataset.tab);let d=V.querySelector(".tabs");window.scrollY>d.offsetTop&&window.scrollTo({top:d.offsetTop-80})},oe("product")}function qt(e){V.innerHTML=`
+    <div class="p-top"><button class="round" id="back" type="button" aria-label="Back">${C("arrow-left")}</button></div>
+    <section class="nf">
+      <div class="big-ic">${C("search")}</div>
+      <h1>Product not found</h1>
+      <p>Barcode ${w(e)} isn\u2019t in Open Food Facts yet. You can add it with a few photos of the pack, and it will work for everyone after that.</p>
+      <a class="btn btn-primary" href="https://world.openfoodfacts.org/cgi/product.pl?type=add&code=${encodeURIComponent(e)}" target="_blank" rel="noopener">Add this product</a>
+      <button class="btn text-btn" id="again" type="button">Scan something else</button>
+    </section>`,m("#back").onclick=Ce,m("#again").onclick=()=>{Ce(),st()},oe("product")}window.addEventListener("scroll",()=>{let e=m("#p-top");e&&e.classList.toggle("scrolled",window.scrollY>120)},{passive:!0});var se="trubite.history.v1";function pt(){try{let e=localStorage.getItem("labelscan.history.v1");return e&&!localStorage.getItem(se)&&localStorage.setItem(se,e),e&&localStorage.removeItem("labelscan.history.v1"),JSON.parse(localStorage.getItem(se))||[]}catch{return[]}}function Gt(e){let t=pt().filter(a=>a.code!==e.code);t.unshift({...e,at:Date.now()});try{localStorage.setItem(se,JSON.stringify(t.slice(0,40)))}catch{}}function Ne(){let e=pt();m("#history-empty").hidden=e.length>0,m("#clear").hidden=!e.length,m("#history").innerHTML=e.map(t=>`
+    <li><button class="item" data-code="${w(t.code)}" type="button">
+      ${t.img?`<img class="thumb" src="${w(t.img)}" alt="">`:`<span class="thumb">${C("package")}</span>`}
+      <span><b>${w(t.name)}</b><small>${w(t.brand||"Barcode "+t.code)}</small></span>
+      <span class="pill" style="--c:${ht(t.score)}"><i></i>${t.score==null?"?":t.score}</span>
+    </button></li>`).join("")}m("#history").addEventListener("click",e=>{let t=e.target.closest("[data-code]");t&&ge(t.dataset.code)});m("#clear").addEventListener("click",()=>{try{localStorage.removeItem(se)}catch{}Ne()});var at;function G(e){let t=m("#toast");t.textContent=e,t.hidden=!1,clearTimeout(at),at=setTimeout(()=>t.hidden=!0,4200)}m("#scan-btn").addEventListener("click",st);m("#type-btn").addEventListener("click",dt);m("#scan-close").addEventListener("click",ee);m("#scan-type").addEventListener("click",async()=>{await ee(),dt()});m("#scan-close").innerHTML=C("x");m("#ic-type").innerHTML=C("keyboard");m("#ic-photo").innerHTML=C("image");document.addEventListener("visibilitychange",()=>{document.hidden&&O&&!X&&ee()});X?(Te.setStyle({style:ce.Default}).catch(()=>{}),Ee.addListener("backButton",()=>{me.hidden?O?ee():V.hidden?Ee.exitApp():oe("home"):_e()})):(location.hash==="#product"&&history.replaceState(null,"",location.pathname),"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("sw.js").catch(()=>{}));Ne();})();
+/*! Bundled license information:
 
-  const $ = (s) => document.querySelector(s);
-  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const tagName = (t) => String(t).replace(/^[a-z]{2}:/, '').replace(/-/g, ' ');
-  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
-  const video = $('#video');
-  let stream = null;
-  let scanning = false;
-  let detector = null;
-  let busy = false;
-
-  // ---------- Barcode helpers ----------
-  function validEAN(code) {
-    if (!/^\d{8}$|^\d{12,14}$/.test(code)) return false;
-    const d = code.split('').map(Number);
-    const check = d.pop();
-    const sum = d.reverse().reduce((s, n, i) => s + n * (i % 2 === 0 ? 3 : 1), 0);
-    return (10 - (sum % 10)) % 10 === check;
-  }
-
-  async function getDetector() {
-    if (!('BarcodeDetector' in window)) return null;
-    try {
-      const supported = await BarcodeDetector.getSupportedFormats();
-      const want = ['ean_13', 'ean_8', 'upc_a', 'upc_e'].filter((f) => supported.includes(f));
-      return want.length ? new BarcodeDetector({ formats: want }) : null;
-    } catch { return null; }
-  }
-
-  // ZXing fallback (iPhone, Firefox, desktop): decode frames we draw onto our own canvas.
-  let zxCore = null;
-  const grab = document.createElement('canvas');
-  const gctx = grab.getContext('2d', { willReadFrequently: true });
-  function zxDecode(source, w, h) {
-    if (!window.ZXing) return null;
-    if (!zxCore) {
-      const F = ZXing.BarcodeFormat;
-      const hints = new Map();
-      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E]);
-      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
-      zxCore = new ZXing.MultiFormatReader();
-      zxCore.setHints(hints);
-    }
-    const k = Math.min(1, 1280 / Math.max(w, h));
-    grab.width = Math.round(w * k);
-    grab.height = Math.round(h * k);
-    gctx.drawImage(source, 0, 0, grab.width, grab.height);
-    try {
-      const lum = new ZXing.HTMLCanvasElementLuminanceSource(grab);
-      return zxCore.decodeWithState(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(lum))).getText();
-    } catch { return null; }
-  }
-
-  // ---------- Camera ----------
-  async function startCamera() {
-    const msg = $('#cam-msg');
-    if (!navigator.mediaDevices?.getUserMedia) {
-      msg.textContent = 'This browser cannot open the camera here. The page must be opened over https. Use "Scan from a photo" or type the number.';
-      return;
-    }
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-      });
-    } catch (e) {
-      msg.textContent = e.name === 'NotAllowedError'
-        ? 'Camera permission was refused. Allow it in your browser settings, or scan from a photo.'
-        : 'Could not open the camera (' + e.name + '). Try scanning from a photo.';
-      return;
-    }
-    video.srcObject = stream;
-    await video.play().catch(() => {});
-    $('#cam').classList.add('live');
-    $('#cam-idle').hidden = true;
-    $('#cam-tools').hidden = false;
-    setupTorch();
-    scanning = true;
-    detector = detector || (await getDetector());
-    if (!detector && !window.ZXing) { toast('Scanner failed to load. Type the number instead.'); return; }
-    scanLoop();
-  }
-
-  async function scanLoop() {
-    if (!scanning) return;
-    if (video.readyState >= 2 && video.videoWidth) {
-      let code = null;
-      if (detector) {
-        try {
-          const found = await detector.detect(video);
-          code = found.map((b) => norm(b.rawValue)).find(validEAN) || null;
-        } catch {}
-      } else {
-        code = zxDecode(video, video.videoWidth, video.videoHeight);
-      }
-      if (code && scanning) { onCode(code); return; }
-    }
-    setTimeout(scanLoop, detector ? 120 : 180);
-  }
-
-  function stopCamera() {
-    scanning = false;
-    stream?.getTracks().forEach((t) => t.stop());
-    stream = null;
-    video.srcObject = null;
-    $('#cam').classList.remove('live');
-    $('#cam-idle').hidden = false;
-    $('#cam-tools').hidden = true;
-    $('#torch').hidden = true;
-  }
-
-  function setupTorch() {
-    const track = stream?.getVideoTracks()[0];
-    const caps = track?.getCapabilities?.() || {};
-    if (!caps.torch) return;
-    let on = false;
-    const b = $('#torch');
-    b.hidden = false;
-    b.onclick = async () => {
-      on = !on;
-      try { await track.applyConstraints({ advanced: [{ torch: on }] }); b.classList.toggle('on', on); } catch {}
-    };
-  }
-
-  // Short UPC-E codes are expanded to the full UPC-A number the database uses.
-  function upcEtoA(c) {
-    const [ns, a, b, d, e, f, g, chk] = c.split('');
-    const body = g <= '2' ? a + b + g + '0000' + d + e + f
-      : g === '3' ? a + b + d + '00000' + e + f
-      : g === '4' ? a + b + d + e + '00000' + f
-      : a + b + d + e + f + '0000' + g;
-    return ns + body + chk;
-  }
-  function norm(c) {
-    c = String(c).replace(/\D/g, '');
-    if (c.length === 8 && !validEAN(c) && /^[01]/.test(c)) {
-      const a = upcEtoA(c);
-      if (validEAN(a)) return a;
-    }
-    return c;
-  }
-
-  function onCode(raw) {
-    const code = norm(raw);
-    if (!validEAN(code) || busy) return;
-    navigator.vibrate?.(60);
-    stopCamera();
-    lookup(code);
-  }
-
-  // ---------- Photo fallback ----------
-  $('#photo').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
-    let code = null;
-    try {
-      const img = await createImageBitmap(file);
-      detector = detector || (await getDetector());
-      if (detector) {
-        const found = await detector.detect(img).catch(() => []);
-        code = found.map((b) => norm(b.rawValue)).find(validEAN) || null;
-      }
-      if (!code) {
-        const raw = zxDecode(img, img.width, img.height);
-        if (raw && validEAN(norm(raw))) code = norm(raw);
-      }
-    } catch {}
-    if (code) lookup(code);
-    else toast('No barcode found in that photo. Fill the frame with the barcode and try again.');
-  });
-
-  // ---------- Manual entry ----------
-  $('#manual').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const code = norm($('#code').value);
-    if (code.length < 8) return toast('Barcodes are 8 to 14 digits long.');
-    if (!validEAN(code)) toast('That number does not pass the barcode check digit, looking it up anyway.');
-    lookup(code);
-  });
-
-  // ---------- Lookup ----------
-  const cache = new Map();
-  async function lookup(code, fromHistory) {
-    if (busy) return;
-    busy = true;
-    $('#loading').hidden = false;
-    try {
-      let data = cache.get(code);
-      if (!data) {
-        const res = await fetch(`${API}${encodeURIComponent(code)}.json?fields=${FIELDS}`);
-        if (res.status === 404) data = { status: 0 };
-        else if (!res.ok) throw new Error('HTTP ' + res.status);
-        else data = await res.json();
-        if (data.status === 1) cache.set(code, data);
-      }
-      if (data.status !== 1 || !data.product) { showNotFound(code); return; }
-      const p = data.product;
-      p.code = p.code || code;
-      const s = Score.healthScore(p);
-      saveHistory({ code, name: p.product_name || p.product_name_en || 'Unnamed product', brand: p.brands || '', score: s.score, img: p.image_front_small_url || '' });
-      showProduct(p, s, fromHistory);
-    } catch (err) {
-      toast(navigator.onLine === false ? 'You are offline. Connect to the internet to look up products.' : 'Could not reach the food database. Try again in a moment.');
-    } finally {
-      busy = false;
-      $('#loading').hidden = true;
-    }
-  }
-
-  // ---------- Views ----------
-  function openProductView() {
-    $('#scan-view').hidden = true;
-    $('#product-view').hidden = false;
-    window.scrollTo(0, 0);
-    if (location.hash !== '#product') history.pushState({ v: 'product' }, '', '#product');
-  }
-  function openScanView() {
-    $('#product-view').hidden = true;
-    $('#scan-view').hidden = false;
-    renderHistory();
-  }
-  $('#back').addEventListener('click', () => { if (location.hash === '#product') history.back(); else openScanView(); });
-  window.addEventListener('popstate', () => { if (location.hash !== '#product') openScanView(); });
-
-  function showNotFound(code) {
-    $('#product').innerHTML = `
-      <section class="nf">
-        <h2>Not in the database yet</h2>
-        <p>Barcode <b>${esc(code)}</b> isn't in Open Food Facts, the free product database this app uses.</p>
-        <p>You can add it in a couple of minutes with photos of the pack, and it will work for everyone after that.</p>
-        <a class="btn primary" href="https://world.openfoodfacts.org/cgi/product.pl?type=add&code=${encodeURIComponent(code)}" target="_blank" rel="noopener">Add this product</a>
-      </section>`;
-    openProductView();
-  }
-
-  const scoreColor = (s) => s == null ? 'var(--muted)' : s >= 4.5 ? 'var(--s5)' : s >= 3.5 ? 'var(--s4)' : s >= 2.5 ? 'var(--s3)' : s >= 1.5 ? 'var(--s2)' : 'var(--s1)';
-
-  function stars(s) {
-    let out = '';
-    for (let i = 1; i <= 5; i++) {
-      const fill = s >= i ? 100 : s >= i - 0.5 ? 50 : 0;
-      out += `<span class="star" style="--f:${fill}%"></span>`;
-    }
-    return `<span class="stars" aria-hidden="true">${out}</span>`;
-  }
-
-  // Nutrition rows: [label, key, unit, indent, dailyValue]
-  const NUTRI = [
-    ['Energy', 'energy-kcal', 'kcal', 0, 2000],
-    ['Fat', 'fat', 'g', 0, 70],
-    ['Saturated fat', 'saturated-fat', 'g', 1, 20],
-    ['Trans fat', 'trans-fat', 'g', 1],
-    ['Cholesterol', 'cholesterol', 'mg', 0, 300],
-    ['Carbohydrate', 'carbohydrates', 'g', 0, 260],
-    ['Sugars', 'sugars', 'g', 1, 90],
-    ['Added sugars', 'added-sugars', 'g', 1, 50],
-    ['Fibre', 'fiber', 'g', 0, 30],
-    ['Protein', 'proteins', 'g', 0, 50],
-    ['Salt', 'salt', 'g', 0, 6],
-    ['Sodium', 'sodium', 'mg', 1, 2400],
-    ['Potassium', 'potassium', 'mg', 0],
-    ['Calcium', 'calcium', 'mg', 0],
-    ['Iron', 'iron', 'mg', 0],
-    ['Vitamin C', 'vitamin-c', 'mg', 0],
-    ['Caffeine', 'caffeine', 'mg', 0],
-  ];
-  function fmt(v, unit) {
-    if (v == null || v === '' || isNaN(+v)) return '';
-    let n = +v;
-    if (unit === 'mg') n = n * 1000; // OFF stores these in grams
-    const r = n >= 100 ? Math.round(n) : n >= 10 ? Math.round(n * 10) / 10 : Math.round(n * 100) / 100;
-    return r + ' ' + unit;
-  }
-
-  function nutritionTable(p) {
-    const n = p.nutriments || {};
-    const hasServing = NUTRI.some(([, k]) => n[k + '_serving'] != null);
-    const rows = NUTRI.map(([label, k, unit, ind, dv]) => {
-      let per100 = n[k + '_100g'];
-      let perServ = n[k + '_serving'];
-      if (k === 'energy-kcal' && per100 == null && n['energy-kj_100g'] != null) per100 = n['energy-kj_100g'] / 4.184;
-      if (per100 == null && perServ == null) return '';
-      const dvPct = dv && perServ != null ? Math.round(((unit === 'mg' ? perServ * 1000 : perServ) / dv) * 100) + '%' : '';
-      return `<tr class="${ind ? 'ind' : ''}${k === 'energy-kcal' ? ' big' : ''}">
-        <th scope="row">${label}</th><td>${fmt(per100, unit)}</td>${hasServing ? `<td>${fmt(perServ, unit)}</td><td>${dvPct}</td>` : ''}</tr>`;
-    }).join('');
-    if (!rows.trim()) return '<p class="muted">No nutrition information on file for this product.</p>';
-    return `<div class="label">
-      <h3>Nutrition facts</h3>
-      ${p.serving_size ? `<p class="serv">Serving size <b>${esc(p.serving_size)}</b></p>` : ''}
-      <div class="scroll"><table>
-        <thead><tr><th></th><th>Per 100 g</th>${hasServing ? '<th>Per serving</th><th>% DV*</th>' : ''}</tr></thead>
-        <tbody>${rows}</tbody>
-      </table></div>
-      ${hasServing ? '<p class="fine">*Percent of daily value per serving, based on a 2,000 kcal adult diet.</p>' : ''}
-    </div>`;
-  }
-
-  const LEVEL_TEXT = { fat: 'fat', 'saturated-fat': 'saturated fat', sugars: 'sugar', salt: 'salt' };
-  function highlights(p) {
-    const n = p.nutriments || {};
-    const good = [], bad = [];
-    for (const [k, lvl] of Object.entries(p.nutrient_levels || {})) {
-      const name = LEVEL_TEXT[k];
-      if (!name) continue;
-      const v = n[k + '_100g'];
-      const amt = v != null ? ` (${fmt(v, 'g')} per 100 g)` : '';
-      if (lvl === 'high') bad.push(`High in ${name}${amt}`);
-      if (lvl === 'low') good.push(`Low in ${name}${amt}`);
-    }
-    if (+n.fiber_100g >= 6) good.push(`High in fibre (${fmt(n.fiber_100g, 'g')} per 100 g)`);
-    else if (+n.fiber_100g >= 3) good.push(`Source of fibre (${fmt(n.fiber_100g, 'g')} per 100 g)`);
-    if (+n.proteins_100g >= 12) good.push(`High in protein (${fmt(n.proteins_100g, 'g')} per 100 g)`);
-    const kcal = +n['energy-kcal_100g'];
-    if (kcal >= 450) bad.push(`Very energy dense (${Math.round(kcal)} kcal per 100 g)`);
-    if (+p.nova_group === 4) bad.push('Ultra-processed');
-    const ia = p.ingredients_analysis_tags || [];
-    if (ia.includes('en:palm-oil')) bad.push('Contains palm oil');
-    if (!good.length && !bad.length) return '';
-    const li = (arr, cls) => arr.map((t) => `<li class="${cls}">${esc(t)}</li>`).join('');
-    return `<section class="sec"><h2>At a glance</h2><ul class="hl">${li(bad, 'bad')}${li(good, 'good')}</ul></section>`;
-  }
-
-  function dietBadges(p) {
-    const ia = p.ingredients_analysis_tags || [];
-    const out = [];
-    const pick = (yes, no, maybe, label) => {
-      if (ia.includes(yes)) out.push(['yes', label]);
-      else if (ia.includes(no)) out.push(['no', 'Not ' + label.toLowerCase()]);
-      else if (ia.includes(maybe)) out.push(['maybe', label + '?']);
-    };
-    pick('en:vegan', 'en:non-vegan', 'en:maybe-vegan', 'Vegan');
-    pick('en:vegetarian', 'en:non-vegetarian', 'en:maybe-vegetarian', 'Vegetarian');
-    if (ia.includes('en:palm-oil-free')) out.push(['yes', 'Palm oil free']);
-    else if (ia.includes('en:palm-oil')) out.push(['no', 'Contains palm oil']);
-    else if (ia.includes('en:may-contain-palm-oil')) out.push(['maybe', 'May contain palm oil']);
-    return out.map(([c, t]) => `<span class="badge ${c}">${esc(t)}</span>`).join('');
-  }
-
-  function ingredientsBlock(p) {
-    let txt = p.ingredients_text_en || p.ingredients_text || '';
-    if (!txt) return '<p class="muted">No ingredient list on file for this product.</p>';
-    // OFF marks allergens with _underscores_; show them in bold.
-    let html = esc(txt).replace(/_([^_]+)_/g, '<b class="alg">$1</b>');
-    const allergens = (p.allergens_tags || []).map(tagName);
-    const traces = (p.traces_tags || []).map(tagName);
-    return `<p class="ing">${html}</p>
-      <div class="alg-box">
-        <p><b>Allergens:</b> ${allergens.length ? allergens.map((a) => `<span class="badge no">${esc(cap(a))}</span>`).join(' ') : 'None declared'}</p>
-        ${traces.length ? `<p><b>May contain:</b> ${traces.map((a) => `<span class="badge maybe">${esc(cap(a))}</span>`).join(' ')}</p>` : ''}
-      </div>`;
-  }
-
-  function additivesBlock(p) {
-    const tags = p.additives_tags || [];
-    if (!tags.length) return '<p class="muted">No additives listed.</p>';
-    return `<ul class="adds">${tags.map((t) => {
-      const code = Score.additiveCode(t);
-      const c = Score.additiveConcern(t);
-      const name = ADDITIVE_NAMES[code.replace(/[^a-z0-9]/g, '')] || '';
-      return `<li class="${c.level}">
-        <span class="code">${esc(code.replace(/^e/, 'E'))}</span>
-        <span class="nm">${esc(name || 'Food additive')}${c.why ? `<small>${esc(c.why)}</small>` : ''}</span>
-        <span class="lvl">${c.level === 'low' ? 'Low risk' : c.level === 'moderate' ? 'Moderate' : 'High concern'}</span>
-      </li>`;
-    }).join('')}</ul>`;
-  }
-
-  function gradeChip(kind, g) {
-    g = String(g || '').toLowerCase();
-    if (!/^[a-e1-4]$/.test(g)) return `<div class="grade"><span class="g none">?</span><span>${kind}</span></div>`;
-    return `<div class="grade"><span class="g g-${g}">${g.toUpperCase()}</span><span>${kind}</span></div>`;
-  }
-
-  function showProduct(p, s) {
-    const name = p.product_name || p.product_name_en || p.generic_name || 'Unnamed product';
-    const meta = [p.brands, p.quantity].filter(Boolean).join(' · ');
-    const color = scoreColor(s.score);
-    const parts = s.parts.map((pt) => {
-      let val, pct, cls;
-      if (pt.key === 'nutrition') {
-        val = pt.value == null ? '–' : pt.value + ' / 5';
-        pct = pt.value == null ? 0 : (pt.value / 5) * 100;
-        cls = pt.value >= 4 ? 'ok' : pt.value >= 3 ? 'mid' : 'bad';
-      } else {
-        val = pt.adj === 0 ? '0' : pt.adj.toFixed(2).replace(/0$/, '');
-        pct = Math.min(100, (Math.abs(pt.adj) / (pt.key === 'additives' ? 1.5 : 0.75)) * 100);
-        cls = pt.adj === 0 ? 'ok' : pt.adj > -0.5 ? 'mid' : 'bad';
-      }
-      return `<li><div class="pl"><b>${pt.label}</b><span>${esc(pt.text)}</span></div>
-        <div class="pv ${cls}">${val}</div>
-        <div class="meter ${pt.key === 'nutrition' ? '' : 'neg'}"><i class="${cls}" style="width:${pct}%"></i></div></li>`;
-    }).join('');
-
-    const categories = (p.categories || '').split(',').map((c) => c.trim()).filter(Boolean).slice(-3);
-    const more = [
-      ['Categories', categories.join(', ')],
-      ['Labels', p.labels],
-      ['Origin of ingredients', p.origins],
-      ['Sold in', p.countries],
-      ['Stores', p.stores],
-      ['Barcode', p.code],
-    ].filter(([, v]) => v);
-
-    $('#product').innerHTML = `
-      <section class="hero">
-        <div class="pic">${p.image_front_url ? `<img src="${esc(p.image_front_url)}" alt="Front of ${esc(name)}">` : '<div class="noimg">No photo</div>'}</div>
-        <div class="who">
-          <h2>${esc(name)}</h2>
-          ${meta ? `<p class="meta">${esc(meta)}</p>` : ''}
-          <div class="diet">${dietBadges(p)}</div>
-        </div>
-      </section>
-
-      <section class="score" style="--c:${color}">
-        <div class="ring"><b>${s.score == null ? '?' : s.score}</b><span>/ 5</span></div>
-        <div class="sv">
-          ${s.score != null ? stars(s.score) : ''}
-          <p class="verdict">${esc(s.verdict)}</p>
-          <p class="muted small">Health score</p>
-        </div>
-      </section>
-
-      <section class="sec">
-        <h2>How the score is worked out</h2>
-        <ul class="parts">${parts}</ul>
-        <p class="fine">Starts from the Nutri-Score grade (A = 5 … E = 1), then takes off up to 0.75 for ultra-processing and up to 1.5 for additives of concern. Rounded to the nearest half point.</p>
-      </section>
-
-      ${highlights(p)}
-
-      <section class="sec grades">
-        ${gradeChip('Nutri-Score', p.nutriscore_grade)}
-        ${gradeChip('NOVA processing', p.nova_group)}
-        ${gradeChip('Eco-Score', p.ecoscore_grade)}
-      </section>
-
-      <section class="sec">${nutritionTable(p)}</section>
-
-      <section class="sec"><h2>What's in it</h2>${ingredientsBlock(p)}</section>
-
-      <section class="sec"><h2>Additives</h2>${additivesBlock(p)}</section>
-
-      ${more.length ? `<section class="sec"><h2>More details</h2><dl class="more">${more.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></section>` : ''}
-
-      <section class="sec foot">
-        <p>Data from <a href="https://world.openfoodfacts.org/product/${encodeURIComponent(p.code)}" target="_blank" rel="noopener">Open Food Facts</a>, a free database filled in by volunteers. Always check the pack, especially for allergies. The health score is a general guide, not medical advice.</p>
-      </section>`;
-    openProductView();
-  }
-
-  // ---------- History ----------
-  const HKEY = 'labelscan.history.v1';
-  function readHistory() { try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch { return []; } }
-  function saveHistory(item) {
-    const h = readHistory().filter((x) => x.code !== item.code);
-    h.unshift({ ...item, at: Date.now() });
-    try { localStorage.setItem(HKEY, JSON.stringify(h.slice(0, 30))); } catch {}
-  }
-  function renderHistory() {
-    const h = readHistory();
-    $('#history-wrap').hidden = !h.length;
-    $('#history').innerHTML = h.map((x) => `
-      <li><button data-code="${esc(x.code)}">
-        ${x.img ? `<img src="${esc(x.img)}" alt="">` : '<span class="ph"></span>'}
-        <span class="ht"><b>${esc(x.name)}</b><small>${esc(x.brand)}</small></span>
-        <span class="hs" style="--c:${scoreColor(x.score)}">${x.score == null ? '?' : x.score}</span>
-      </button></li>`).join('');
-  }
-  $('#history').addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-code]');
-    if (b) lookup(b.dataset.code, true);
-  });
-  $('#clear').addEventListener('click', () => { try { localStorage.removeItem(HKEY); } catch {} renderHistory(); });
-
-  // ---------- Misc ----------
-  let toastTimer;
-  function toast(msg) {
-    const t = $('#toast');
-    t.textContent = msg;
-    t.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => (t.hidden = true), 4000);
-  }
-
-  $('#start').addEventListener('click', startCamera);
-  $('#stop').addEventListener('click', stopCamera);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && stream) stopCamera(); });
-
-  if (location.hash === '#product') history.replaceState(null, '', location.pathname);
-  renderHistory();
-
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
-
-  const ADDITIVE_NAMES = {
-    e100: 'Curcumin (colour)', e101: 'Riboflavin (colour)', e102: 'Tartrazine (colour)', e104: 'Quinoline yellow (colour)',
-    e110: 'Sunset yellow (colour)', e120: 'Carmine (colour)', e122: 'Azorubine (colour)', e124: 'Ponceau 4R (colour)',
-    e129: 'Allura red (colour)', e133: 'Brilliant blue (colour)', e140: 'Chlorophyll (colour)', e141: 'Copper chlorophyll (colour)',
-    e150a: 'Plain caramel (colour)', e150b: 'Caustic sulphite caramel', e150c: 'Ammonia caramel', e150d: 'Sulphite ammonia caramel',
-    e160a: 'Carotenes (colour)', e160b: 'Annatto (colour)', e160c: 'Paprika extract (colour)', e162: 'Beetroot red (colour)',
-    e163: 'Anthocyanins (colour)', e170: 'Calcium carbonate', e171: 'Titanium dioxide (colour)',
-    e200: 'Sorbic acid (preservative)', e202: 'Potassium sorbate (preservative)', e210: 'Benzoic acid (preservative)',
-    e211: 'Sodium benzoate (preservative)', e220: 'Sulphur dioxide (preservative)', e223: 'Sodium metabisulphite',
-    e224: 'Potassium metabisulphite', e250: 'Sodium nitrite (preservative)', e252: 'Potassium nitrate (preservative)',
-    e260: 'Acetic acid', e262: 'Sodium acetates', e270: 'Lactic acid', e281: 'Sodium propionate', e282: 'Calcium propionate',
-    e290: 'Carbon dioxide', e296: 'Malic acid', e300: 'Ascorbic acid (vitamin C)', e301: 'Sodium ascorbate',
-    e306: 'Tocopherols (vitamin E)', e307: 'Alpha-tocopherol', e310: 'Propyl gallate', e316: 'Sodium erythorbate',
-    e319: 'TBHQ (antioxidant)', e320: 'BHA (antioxidant)', e321: 'BHT (antioxidant)', e322: 'Lecithins (emulsifier)',
-    e322i: 'Lecithin (emulsifier)', e325: 'Sodium lactate', e330: 'Citric acid', e331: 'Sodium citrates', e332: 'Potassium citrates',
-    e333: 'Calcium citrates', e334: 'Tartaric acid', e338: 'Phosphoric acid', e339: 'Sodium phosphates', e340: 'Potassium phosphates',
-    e341: 'Calcium phosphates', e350: 'Sodium malates', e392: 'Rosemary extract', e400: 'Alginic acid', e401: 'Sodium alginate',
-    e406: 'Agar', e407: 'Carrageenan', e410: 'Locust bean gum', e412: 'Guar gum', e414: 'Gum arabic', e415: 'Xanthan gum',
-    e420: 'Sorbitol (sweetener)', e421: 'Mannitol', e422: 'Glycerol', e433: 'Polysorbate 80', e440: 'Pectins',
-    e440a: 'Pectin', e450: 'Diphosphates', e451: 'Triphosphates', e452: 'Polyphosphates', e460: 'Cellulose',
-    e461: 'Methyl cellulose', e464: 'Hydroxypropyl methyl cellulose', e466: 'Carboxymethyl cellulose', e471: 'Mono- and diglycerides of fatty acids',
-    e472e: 'DATEM (emulsifier)', e475: 'Polyglycerol esters', e476: 'PGPR (emulsifier)', e481: 'Sodium stearoyl lactylate',
-    e491: 'Sorbitan monostearate', e500: 'Sodium carbonates', e500ii: 'Sodium bicarbonate', e501: 'Potassium carbonates',
-    e503: 'Ammonium carbonates', e504: 'Magnesium carbonates', e508: 'Potassium chloride', e509: 'Calcium chloride',
-    e516: 'Calcium sulphate', e524: 'Sodium hydroxide', e551: 'Silicon dioxide (anti-caking)', e553b: 'Talc',
-    e570: 'Fatty acids', e575: 'Glucono-delta-lactone', e621: 'Monosodium glutamate (MSG)', e627: 'Disodium guanylate',
-    e631: 'Disodium inosinate', e635: 'Disodium ribonucleotides', e901: 'Beeswax', e903: 'Carnauba wax', e904: 'Shellac',
-    e920: 'L-cysteine', e941: 'Nitrogen', e950: 'Acesulfame K (sweetener)', e951: 'Aspartame (sweetener)',
-    e952: 'Cyclamate (sweetener)', e954: 'Saccharin (sweetener)', e955: 'Sucralose (sweetener)', e960: 'Steviol glycosides (sweetener)',
-    e965: 'Maltitol (sweetener)', e967: 'Xylitol (sweetener)', e968: 'Erythritol (sweetener)', e1400: 'Dextrin',
-    e1404: 'Oxidised starch', e1412: 'Distarch phosphate', e1414: 'Acetylated distarch phosphate', e1420: 'Acetylated starch',
-    e1422: 'Acetylated distarch adipate', e1442: 'Hydroxypropyl distarch phosphate', e1450: 'Starch sodium octenyl succinate',
-    e1520: 'Propylene glycol',
-  };
-}
+@capacitor/core/dist/index.js:
+  (*! Capacitor: https://capacitorjs.com/ - MIT License *)
+*/

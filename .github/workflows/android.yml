@@ -1,0 +1,61 @@
+name: Build Android app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install
+        run: npm ci
+
+      - name: Test the health score
+        run: npm test
+
+      - name: Build web app and copy it into Android
+        run: npm run android
+
+      - name: Build APK
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/release/app-release.apk Trubite.apk
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: Trubite-apk
+          path: Trubite.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" Trubite.apk \
+            --title "Trubite 1.0.${{ github.run_number }}" \
+            --notes "Open this page on your Android phone and tap **Trubite.apk** to download and install. Built from ${GITHUB_SHA::7}." \
+            --latest
