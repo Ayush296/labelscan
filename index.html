@@ -77,6 +77,8 @@
   <section class="quick">
     <button id="type-btn" class="tile" type="button"><span id="ic-type"></span><b>Type the number</b><small>Under the barcode</small></button>
     <label class="tile" for="photo"><span id="ic-photo"></span><b>From a photo</b><small>Pick from gallery</small></label>
+    <button id="compare-btn" class="tile" type="button"><span id="ic-compare"></span><b>Compare two</b><small>Which is healthier?</small></button>
+    <button id="allergy-btn" class="tile" type="button"><span id="ic-allergy"></span><b>Allergy alerts</b><small id="allergy-sum">Not set up</small></button>
     <input id="photo" type="file" accept="image/*" hidden>
   </section>
 
@@ -91,6 +93,42 @@
 
 <!-- Product -->
 <article id="product" class="screen" hidden></article>
+
+<!-- Comparison -->
+<article id="compare" class="screen" hidden></article>
+
+<!-- Allergy profile -->
+<section id="allergies" class="screen" hidden>
+  <div class="p-top">
+    <button class="round" data-back type="button" aria-label="Back"></button>
+    <b class="title">Allergy alerts</b>
+  </div>
+  <div class="panel">
+    <p class="lead">Choose what you can’t eat. Trubite warns you whenever a scanned product contains it.</p>
+    <section class="card">
+      <h2>Allergies</h2>
+      <ul class="toggles" id="allergy-list"></ul>
+    </section>
+    <section class="card">
+      <h2>Other ingredients to avoid</h2>
+      <p class="muted small">For example mushroom, garlic or coconut.</p>
+      <form class="add-row" id="custom-form" autocomplete="off">
+        <input id="custom-input" placeholder="Add an ingredient" aria-label="Ingredient to avoid" maxlength="40">
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <div class="chips" id="custom-list"></div>
+    </section>
+    <section class="card">
+      <h2>Diet</h2>
+      <div class="seg" id="diet" role="radiogroup">
+        <button type="button" role="radio" data-diet="">No preference</button>
+        <button type="button" role="radio" data-diet="vegetarian">Vegetarian</button>
+        <button type="button" role="radio" data-diet="vegan">Vegan</button>
+      </div>
+    </section>
+    <p class="note">Trubite checks the allergen list and ingredients recorded in Open Food Facts. That data can be incomplete, so always read the pack if an allergy is serious.</p>
+  </div>
+</section>
 
 <!-- Scanner -->
 <div id="scanner" class="scanner" hidden>
@@ -117,6 +155,21 @@
     <input id="code" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 8901058851427" maxlength="14" aria-label="Barcode number">
     <button class="btn btn-primary" type="submit">Look up product</button>
   </form>
+</div>
+
+<!-- Pick a product to compare -->
+<div id="pick" class="sheet-wrap" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet">
+    <span class="grab" aria-hidden="true"></span>
+    <h2 id="pick-title">Compare with…</h2>
+    <p class="muted" id="pick-sub">Scan another product or pick one you scanned before.</p>
+    <div class="pick-actions">
+      <button class="btn btn-primary" id="pick-scan" type="button">Scan a barcode</button>
+      <button class="btn btn-soft" id="pick-type" type="button">Type number</button>
+    </div>
+    <ul class="list pick-list" id="pick-list"></ul>
+  </div>
 </div>
 
 <div id="loading" class="loading" hidden><span class="spin"></span><p>Looking up product…</p></div>

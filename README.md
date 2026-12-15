@@ -8,8 +8,12 @@ Scan the barcode on any packaged food and see what's really in it:
 - Full nutrition facts per 100 g and per serving, with % daily value
 - Ingredient list with allergens highlighted, plus "may contain" traces
 - Every additive, with a plain-English name and a risk level
+- Calories, sugar, fat, saturated fat, salt and protein at a glance, per 100 g or per serving
+- **Healthier options**: for products scoring 3 or less, similar products from the same category with a better score
+- **Compare two products** side by side, with the healthier one and the reasons it wins
+- **Allergy alerts**: pick your allergies (and any other ingredients or a vegetarian/vegan diet) and get a clear warning when a scanned product contains them
 - Vegetarian, vegan and palm-oil badges
-- Recent scans saved on your phone
+- Recent scans saved on your phone, and viewable offline
 
 Product data comes from [Open Food Facts](https://world.openfoodfacts.org), a free, open database of over 3 million products. No account or API key is needed.
 
@@ -72,6 +76,8 @@ npx cap open android
 |---|---|
 | `src/main.js` | Screens, scanning, product lookup and history |
 | `src/score.js` | Health score rules (`npm test` checks them) |
+| `src/allergens.js` | Allergy list and how products are checked against it |
+| `src/alternatives.js` | Finds healthier products in the same category |
 | `style.css`, `index.html` | Look and layout |
 | `app.js` | Built from `src/` by `npm run build`. Do not edit by hand |
 | `android/` | Native Android project |

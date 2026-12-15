@@ -1,5 +1,5 @@
 // Keeps the app shell available offline. Product lookups always go to the network.
-const CACHE = 'trubite-v3';
+const CACHE = 'trubite-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'vendor/zxing.min.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png',
   'fonts/manrope-latin-400-normal.woff2', 'fonts/manrope-latin-600-normal.woff2', 'fonts/manrope-latin-700-normal.woff2', 'fonts/manrope-latin-800-normal.woff2'];
 
