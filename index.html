@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LabelScan</title>
+<meta name="description" content="Scan the barcode on any packaged food to see its ingredients, nutrition, allergens, additives and a health score out of 5.">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Scanner screen -->
+<main id="scan-view">
+  <header class="top">
+    <h1>LabelScan</h1>
+    <p>Point at the barcode on any packaged food.</p>
+  </header>
+
+  <section class="cam" id="cam">
+    <video id="video" playsinline muted></video>
+    <div class="frame" aria-hidden="true"><span class="laser"></span></div>
+    <div class="cam-idle" id="cam-idle">
+      <svg viewBox="0 0 120 70" aria-hidden="true"><g fill="currentColor"><rect x="4" y="6" width="4" height="50"/><rect x="12" y="6" width="2" height="50"/><rect x="18" y="6" width="6" height="50"/><rect x="28" y="6" width="2" height="50"/><rect x="34" y="6" width="4" height="50"/><rect x="42" y="6" width="2" height="50"/><rect x="48" y="6" width="6" height="50"/><rect x="58" y="6" width="2" height="50"/><rect x="64" y="6" width="4" height="50"/><rect x="72" y="6" width="6" height="50"/><rect x="82" y="6" width="2" height="50"/><rect x="88" y="6" width="4" height="50"/><rect x="96" y="6" width="2" height="50"/><rect x="102" y="6" width="6" height="50"/><rect x="112" y="6" width="4" height="50"/></g></svg>
+      <button id="start" class="btn primary">Start camera</button>
+      <p class="hint" id="cam-msg">Your camera is only used on this device.</p>
+    </div>
+    <div class="cam-tools" id="cam-tools" hidden>
+      <button id="torch" class="chip" hidden>Light</button>
+      <button id="stop" class="chip">Stop</button>
+    </div>
+  </section>
+
+  <section class="alt">
+    <form id="manual" autocomplete="off">
+      <label for="code">Or type the barcode number</label>
+      <div class="row">
+        <input id="code" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 3017620422003" maxlength="14">
+        <button class="btn">Look up</button>
+      </div>
+    </form>
+    <label class="btn ghost file">
+      Scan from a photo
+      <input id="photo" type="file" accept="image/*" capture="environment">
+    </label>
+  </section>
+
+  <section class="history" id="history-wrap" hidden>
+    <div class="h-head"><h2>Recent scans</h2><button id="clear" class="link">Clear</button></div>
+    <ul id="history"></ul>
+  </section>
+</main>
+
+<!-- Product screen -->
+<article id="product-view" hidden>
+  <div class="bar">
+    <button id="back" class="btn ghost">Scan another</button>
+  </div>
+  <div id="product"></div>
+</article>
+
+<div id="loading" class="loading" hidden><span class="spin"></span><p>Looking up product…</p></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="vendor/zxing.min.js" defer></script>
+<script src="score.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
